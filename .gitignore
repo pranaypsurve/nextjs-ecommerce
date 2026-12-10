@@ -1,4 +1,4 @@
-# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+# See https://help.github.com/articles/ignoring-files/
 
 # dependencies
 /node_modules
@@ -12,30 +12,47 @@
 
 # testing
 /coverage
+test-results/
+playwright-report/
 
 # next.js
 /.next/
 /out/
+.turbo
 
 # production
 /build
+/dist
 
 # misc
 .DS_Store
+Thumbs.db
+Desktop.ini
 *.pem
 
-# debug
+# debug / logs
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
+*.log
 
-# env files (can opt-in for committing if needed)
-.env*
+# env — never commit secrets (keep the template)
+.env
+.env.*
+!.env.example
 
-# vercel
+# deployment
 .vercel
 
-# typescript
+# typescript / tooling caches
 *.tsbuildinfo
 next-env.d.ts
+
+# local DB files (if you ever use SQLite for experiments)
+*.db
+*.db-journal
+
+# editor swap files
+*~
+*.swp

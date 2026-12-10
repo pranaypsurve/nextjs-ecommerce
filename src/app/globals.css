@@ -1,0 +1,154 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/*
+ * Luxury fashion & jewelry — 60-30-10 palette
+ * 60% Warm Ivory · 30% Sand/Charcoal structure · 10% Champagne Gold + sale/success accents
+ */
+:root {
+  --background: #faf8f5;
+  --foreground: #1c1917;
+  --card: #ffffff;
+  --card-foreground: #1c1917;
+  --popover: #ffffff;
+  --popover-foreground: #1c1917;
+  --secondary: #f2ede4;
+  --secondary-foreground: #1c1917;
+  --muted: #f2ede4;
+  --muted-foreground: #6b655e;
+  --border: #e6dfd5;
+  --input: #e6dfd5;
+  --primary: #1c1917;
+  --primary-foreground: #faf8f5;
+  --accent: #b48a4e;
+  --accent-foreground: #ffffff;
+  --sale: #9e3b33;
+  --sale-foreground: #ffffff;
+  --success: #2e6f40;
+  --success-foreground: #ffffff;
+  --destructive: #9e3b33;
+  --ring: #b48a4e;
+  --radius: 0.5rem;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-sale: var(--sale);
+  --color-sale-foreground: var(--sale-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --font-sans: var(--font-geist-sans);
+  --font-display: var(--font-playfair), ui-serif, Georgia, serif;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+
+  /* Visible keyboard focus everywhere (a11y). */
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer utilities {
+  /* Hide scrollbars on horizontal chip rows while keeping scroll. */
+  .scrollbar-none {
+    scrollbar-width: none;
+  }
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Admin data tables — fixed 10-row viewport + scrollbars */
+:root {
+  --admin-table-row-h: 3.25rem;
+  --admin-table-header-h: 2.75rem;
+  --admin-table-page-rows: 10;
+  --admin-table-viewport-h: calc(
+    var(--admin-table-header-h) + var(--admin-table-row-h) *
+      var(--admin-table-page-rows)
+  );
+}
+
+@layer utilities {
+  .admin-scrollbar {
+    scrollbar-gutter: stable;
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in srgb, var(--muted-foreground) 45%, transparent)
+      transparent;
+  }
+
+  .admin-scrollbar::-webkit-scrollbar {
+    width: 0.5rem;
+    height: 0.5rem;
+  }
+
+  .admin-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .admin-scrollbar::-webkit-scrollbar-thumb {
+    border-radius: 9999px;
+    background-color: color-mix(
+      in srgb,
+      var(--muted-foreground) 35%,
+      var(--border)
+    );
+    border: 2px solid transparent;
+    background-clip: padding-box;
+  }
+
+  .admin-scrollbar::-webkit-scrollbar-thumb:hover {
+    background-color: color-mix(
+      in srgb,
+      var(--muted-foreground) 55%,
+      var(--border)
+    );
+  }
+}

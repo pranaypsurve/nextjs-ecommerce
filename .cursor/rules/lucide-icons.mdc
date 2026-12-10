@@ -1,0 +1,19 @@
+---
+description: Use lucide-react for all UI icons
+globs: src/**/*.{ts,tsx}
+alwaysApply: true
+---
+
+# Icons
+
+- Import every UI icon from `lucide-react` only.
+- Do not use `react-icons`, Heroicons, Radix Icons, emoji, or `public/*.svg` for interface chrome.
+- Prefer semantic `aria-label` on icon-only buttons; pair decorative icons with visible text when possible.
+- Size icons with Tailwind: `className="size-4"` (inline), `size-5` (nav), `size-6` (emphasis).
+- shadcn/ui is configured with `"iconLibrary": "lucide"` in `components.json` — keep CLI additions on Lucide.
+
+```tsx
+import { ShoppingBag } from "lucide-react";
+
+<ShoppingBag className="size-4" aria-hidden />
+```

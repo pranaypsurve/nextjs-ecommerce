@@ -1,36 +1,75 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Meridian E‑Commerce (Next.js)
 
-## Getting Started
+## Database (PostgreSQL `ecom`)
 
-First, run the development server:
+1. Copy env and fill in values (see **`.env.example`** for dev + deploy keys):
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+cp .env.example .env
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+2. Apply migrations and seed:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm run db:migrate
+npm run db:seed
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+3. Optional: Prisma Studio — `npm run db:studio`
 
-## Learn More
+After seed:
 
-To learn more about Next.js, take a look at the following resources:
+| Role | Email | Password |
+|------|-------|----------|
+| Admin | `admin@meridian.local` | `Admin123!` |
+| Customer (demo) | see seed / `MOCK_CUSTOMERS` | `Customer123!` |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Auth & security
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- **Session cookie** `ecom_session` (httpOnly) — not JWT.
+- **CSRF** `ecom_csrf` cookie + hidden `csrf` field on mutations (login, cart, checkout, admin).
+- Guest cart: `ecom_guest_cart` until login merges into DB cart.
 
-## Deploy on Vercel
+## Routes
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+| Access | Paths |
+|--------|--------|
+| Public | `/`, `/products`, `/products/*`, `/cart`, `/login`, `/register`, `/api/health`, `/api/store/products` |
+| Signed-in | `/account`, `/checkout` |
+| Admin (`ADMIN` role) | `/admin/*` |
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Middleware redirects unauthenticated users from `/account`, `/checkout`, and `/admin`. Admin layout also checks `role === ADMIN`.
+
+## Scripts
+
+| Command | Description |
+|---------|-------------|
+| `npm run dev` | Next.js dev server |
+| `npm run db:generate` | Regenerate Prisma Client |
+| `npm run db:migrate` | Apply migrations |
+| `npm run db:seed` | Seed users, catalog, orders |
+| `npm run db:studio` | Browse data |
+
+Storefront: `src/features/products/repositories/`. Admin: `src/features/admin/repositories/` + server actions in `src/features/admin/actions/`.
+
+## Product module (Medusa-compatible)
+
+Catalog, variants, and pricing follow **Medusa v2-style** shapes without running Medusa:
+
+- **Per-product options** (`ProductOption.productId`) + variant ↔ option value pivot
+- **PriceSet / Price / PriceRule** + **Region** (`NEXT_PUBLIC_DEFAULT_REGION`)
+- **Calculated price** per variant for a `region_id` (see `src/lib/commerce/pricing-service.ts`)
+
+**Store API**
+
+- `GET /api/store/products?region_id=&limit=&offset=` — product list with `variants[].calculated_price`
+- `GET /api/store/products?handle=test-ring&region_id=` — single product with nested options
+
+**Admin API** (session + `ADMIN` role)
+
+- `POST /api/admin/products` — body matches Medusa create payload (`options`, `variants[].prices[]` with optional `region_id`)
+
+**Docs & tests**
+
+- Gap analysis: `docs/product-medusa-alignment.md`
+- After seed: `node scripts/test-commerce-pricing.mjs`
