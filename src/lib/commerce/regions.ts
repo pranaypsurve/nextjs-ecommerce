@@ -1,3 +1,5 @@
+import { cache } from "react";
+
 import { prisma } from "@/lib/db/prisma";
 import { STORE_CURRENCY } from "@/lib/money/constants";
 
@@ -23,7 +25,7 @@ export async function getRegionById(regionId: string) {
   });
 }
 
-export async function resolveRegionId(input: {
+export const resolveRegionId = cache(async function resolveRegionId(input: {
   regionId?: string | null;
   countryIso2?: string | null;
 }): Promise<string> {
@@ -35,32 +37,18 @@ export async function resolveRegionId(input: {
     process.env.DEFAULT_REGION ??
     REGION_IDS.india;
 
-  if (input.countryIso2) {
-    const iso = input.countryIso2.toLowerCase();
-    const link = await prisma.regionCountry.findFirst({
-      where: { iso2: iso },
-      select: { regionId: true },
-    });
-    if (link) {
-      return link.regionId;
-    }
+  if (!input.countryIso2) {
+    return envDefault;
   }
 
-  const exists = await prisma.region.findUnique({
-    where: { id: envDefault },
-    select: { id: true },
+  const iso = input.countryIso2.toLowerCase();
+  const link = await prisma.regionCountry.findFirst({
+    where: { iso2: iso },
+    select: { regionId: true },
   });
-  if (exists) {
-    return exists.id;
+  if (link) {
+    return link.regionId;
   }
 
-  const fallback = await prisma.region.findFirst({
-    where: { currencyCode: STORE_CURRENCY },
-    select: { id: true },
-  });
-  if (fallback) {
-    return fallback.id;
-  }
-
-  throw new Error("NO_REGION_CONFIGURED");
-}
+  return envDefault;
+});

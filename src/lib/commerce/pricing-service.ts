@@ -6,7 +6,6 @@ import {
   STORE_CURRENCY,
   type SupportedCurrency,
 } from "@/lib/money/constants";
-import { getVariantAmountMinor } from "@/lib/money/variant-prices";
 
 type DbClient = typeof prisma | Prisma.TransactionClient;
 
@@ -129,6 +128,7 @@ export async function getCalculatedPrices(
   });
 
   const linkByVariant = new Map(links.map((l) => [l.variantId, l]));
+  const needsFallback: string[] = [];
 
   for (const variantId of variantIds) {
     const link = linkByVariant.get(variantId);
@@ -151,37 +151,57 @@ export async function getCalculatedPrices(
         continue;
       }
     }
+    needsFallback.push(variantId);
+  }
 
-    const legacyMinor = await getVariantAmountMinor(
-      variantId,
-      currency,
-      client,
+  if (needsFallback.length > 0) {
+    const [legacyRows, variantRows] = await Promise.all([
+      client.variantPrice.findMany({
+        where: {
+          variantId: { in: needsFallback },
+          currencyCode: currency,
+        },
+        select: { variantId: true, amountMinor: true },
+      }),
+      currency === STORE_CURRENCY
+        ? client.productVariant.findMany({
+            where: { id: { in: needsFallback } },
+            select: { id: true, product: { select: { priceCents: true } } },
+          })
+        : Promise.resolve([]),
+    ]);
+
+    const legacyByVariant = new Map(
+      legacyRows.map((row) => [row.variantId, row.amountMinor]),
     );
-    if (legacyMinor != null) {
-      result.set(variantId, {
-        calculated_amount: legacyMinor / 100,
-        currency_code: currency.toLowerCase(),
-        amount_minor: legacyMinor,
-        price_set_id: link?.priceSetId ?? "",
-        price_id: null,
-      });
-      continue;
-    }
+    const variantById = new Map(variantRows.map((row) => [row.id, row]));
 
-    const variant = await client.productVariant.findUnique({
-      where: { id: variantId },
-      include: { product: { select: { priceCents: true } } },
-    });
-    if (variant && currency === STORE_CURRENCY) {
-      result.set(variantId, {
-        calculated_amount: variant.product.priceCents / 100,
-        currency_code: currency.toLowerCase(),
-        amount_minor: variant.product.priceCents,
-        price_set_id: link?.priceSetId ?? "",
-        price_id: null,
-      });
-    } else {
-      result.set(variantId, null);
+    for (const variantId of needsFallback) {
+      const link = linkByVariant.get(variantId);
+      const legacyMinor = legacyByVariant.get(variantId);
+      if (legacyMinor != null) {
+        result.set(variantId, {
+          calculated_amount: legacyMinor / 100,
+          currency_code: currency.toLowerCase(),
+          amount_minor: legacyMinor,
+          price_set_id: link?.priceSetId ?? "",
+          price_id: null,
+        });
+        continue;
+      }
+
+      const variant = variantById.get(variantId);
+      if (variant && currency === STORE_CURRENCY) {
+        result.set(variantId, {
+          calculated_amount: variant.product.priceCents / 100,
+          currency_code: currency.toLowerCase(),
+          amount_minor: variant.product.priceCents,
+          price_set_id: link?.priceSetId ?? "",
+          price_id: null,
+        });
+      } else {
+        result.set(variantId, null);
+      }
     }
   }
 

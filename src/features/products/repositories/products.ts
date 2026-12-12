@@ -36,8 +36,7 @@ export async function listProducts(): Promise<Product[]> {
   return toProductList(rows as ProductWithRelations[]);
 }
 
-/** Home / hero — avoids loading the full catalog. */
-export async function listRecentProducts(limit: number): Promise<Product[]> {
+async function listRecentProductsUncached(limit: number): Promise<Product[]> {
   const rows = await sortCatalogProductRelationsList(
     await prisma.product.findMany({
       where: catalogWhere,
@@ -47,6 +46,17 @@ export async function listRecentProducts(limit: number): Promise<Product[]> {
     }),
   );
   return toProductList(rows as ProductWithRelations[]);
+}
+
+const listRecentProductsCached = unstable_cache(
+  async (limit: number) => listRecentProductsUncached(limit),
+  ["store-recent-products"],
+  { revalidate: 60, tags: ["catalog"] },
+);
+
+/** Home / hero — avoids loading the full catalog. */
+export async function listRecentProducts(limit: number): Promise<Product[]> {
+  return listRecentProductsCached(Math.min(Math.max(limit, 1), 48));
 }
 
 export async function getProductBySlug(slug: string): Promise<Product | null> {
