@@ -13,7 +13,7 @@ import {
   listRelatedProducts,
 } from "@/features/products/repositories/products";
 import { JsonLd } from "@/lib/seo/json-ld";
-import { absoluteUrl, metaDescription } from "@/lib/seo/site";
+import { absoluteUrl, metaDescription, SITE_NAME } from "@/lib/seo/site";
 import { productJsonLd } from "@/lib/seo/structured-data";
 
 type ProductPageProps = {
@@ -47,6 +47,8 @@ export async function generateMetadata(
     alternates: { canonical: path },
     openGraph: {
       type: "website",
+      siteName: SITE_NAME,
+      locale: "en_IN",
       title: product.name,
       description,
       url: absoluteUrl(path),

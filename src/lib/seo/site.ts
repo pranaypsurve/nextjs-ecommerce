@@ -12,18 +12,50 @@ export const SITE_DESCRIPTION =
 export const STORE_WHATSAPP_URL =
   process.env.NEXT_PUBLIC_WHATSAPP_URL?.trim() || null;
 
-function normalizeSiteUrl(raw: string | undefined): string {
-  const fallback = "http://localhost:3000";
-  const value = (raw ?? fallback).trim().replace(/\/+$/, "");
+function originFromHost(host: string): string | null {
+  const trimmed = host.trim().replace(/\/+$/, "");
+  if (!trimmed) {
+    return null;
+  }
   try {
-    return new URL(value).origin;
+    return new URL(trimmed.startsWith("http") ? trimmed : `https://${trimmed}`)
+      .origin;
   } catch {
-    return fallback;
+    return null;
   }
 }
 
+function normalizeSiteUrl(): string {
+  const fromPublic = process.env.NEXT_PUBLIC_SITE_URL?.trim();
+  if (fromPublic) {
+    const origin = originFromHost(fromPublic);
+    if (origin) {
+      return origin;
+    }
+  }
+
+  // Production fallbacks when NEXT_PUBLIC_SITE_URL was not set at build time
+  const productionHost = process.env.VERCEL_PROJECT_PRODUCTION_URL?.trim();
+  if (productionHost) {
+    const origin = originFromHost(productionHost);
+    if (origin) {
+      return origin;
+    }
+  }
+
+  const vercelHost = process.env.VERCEL_URL?.trim();
+  if (vercelHost) {
+    const origin = originFromHost(vercelHost);
+    if (origin) {
+      return origin;
+    }
+  }
+
+  return "http://localhost:3000";
+}
+
 /** Canonical origin used for metadataBase, sitemap and JSON-LD. */
-export const SITE_URL = normalizeSiteUrl(process.env.NEXT_PUBLIC_SITE_URL);
+export const SITE_URL = normalizeSiteUrl();
 
 export function absoluteUrl(path = "/"): string {
   if (/^https?:\/\//i.test(path)) {

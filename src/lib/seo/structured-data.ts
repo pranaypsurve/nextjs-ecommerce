@@ -11,6 +11,7 @@ export function organizationJsonLd() {
     name: SITE_NAME,
     url: SITE_URL,
     description: SITE_DESCRIPTION,
+    logo: absoluteUrl("/opengraph-image"),
   };
 }
 

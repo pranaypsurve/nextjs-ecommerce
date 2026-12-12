@@ -14,6 +14,7 @@ import {
   getStoreCategoryBySlug,
   listStoreCategories,
 } from "@/features/products/repositories/products";
+import { DEFAULT_OG_IMAGE } from "@/lib/seo/default-metadata";
 import { absoluteUrl, SITE_NAME } from "@/lib/seo/site";
 
 type CategoryPageProps = {
@@ -50,10 +51,15 @@ export async function generateMetadata({
     alternates: { canonical: paged ? `${path}?page=${filters.page}` : path },
     robots: hasNonIndexableFilters(filters) ? { index: false, follow: true } : undefined,
     openGraph: {
+      type: "website",
+      siteName: SITE_NAME,
+      locale: "en_IN",
       title: `${title} · ${SITE_NAME}`,
       description,
       url: absoluteUrl(path),
-      images: category.imageUrl ? [{ url: category.imageUrl }] : undefined,
+      images: category.imageUrl
+        ? [{ url: absoluteUrl(category.imageUrl), alt: category.name }]
+        : [DEFAULT_OG_IMAGE],
     },
   };
 }
