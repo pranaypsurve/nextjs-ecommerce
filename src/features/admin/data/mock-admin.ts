@@ -15,7 +15,7 @@ export const MOCK_ORDERS: AdminOrder[] = [
     customerName: "Priya Sharma",
     email: "priya.sharma@example.com",
     totalCents: 579800,
-    status: "paid",
+    status: "confirmed",
     placedAt: "2026-03-28T14:22:00.000Z",
     itemCount: 2,
   },
@@ -25,7 +25,7 @@ export const MOCK_ORDERS: AdminOrder[] = [
     customerName: "Ananya Reddy",
     email: "ananya.reddy@example.com",
     totalCents: 129900,
-    status: "fulfilled",
+    status: "delivered",
     placedAt: "2026-03-27T09:10:00.000Z",
     itemCount: 1,
   },
@@ -183,7 +183,9 @@ export function getAdminStats() {
   const outOfStock = inventory.filter((r) => r.stock === 0).length;
 
   return {
-    ordersOpen: MOCK_ORDERS.filter((o) => o.status === "pending" || o.status === "paid").length,
+    ordersOpen: MOCK_ORDERS.filter(
+      (o) => o.status === "pending" || o.status === "confirmed",
+    ).length,
     productsCount: MOCK_PRODUCTS.length,
     customersCount: MOCK_CUSTOMERS.length,
     lowStock,

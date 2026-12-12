@@ -5,14 +5,19 @@ import type { OrderStatus } from "@prisma/client";
 
 const FLOW: Array<{ status: OrderStatus; label: string }> = [
   { status: "PENDING", label: "Processing" },
-  { status: "PAID", label: "Confirmed" },
-  { status: "FULFILLED", label: "Delivered" },
+  { status: "CONFIRMED", label: "Confirmed" },
+  { status: "SHIPPED", label: "Shipped" },
+  { status: "DELIVERED", label: "Delivered" },
 ];
 
 const STATUS_RANK: Record<OrderStatus, number> = {
   PENDING: 1,
-  PAID: 2,
-  FULFILLED: 3,
+  CONFIRMED: 2,
+  PACKED: 2,
+  SHIPPED: 3,
+  DELIVERED: 4,
+  RETURN_REQUESTED: 4,
+  REFUNDED: 4,
   CANCELLED: 0,
 };
 
@@ -45,14 +50,27 @@ export function OrderStatusTimeline({
     );
   }
 
+  if (status === "REFUNDED" || status === "RETURN_REQUESTED") {
+    return (
+      <div className="rounded-xl border border-violet-200/60 bg-violet-50/50 px-4 py-4 dark:border-violet-900/40 dark:bg-violet-950/20 sm:px-5">
+        <p className="font-medium text-foreground">
+          {status === "REFUNDED" ? "Refund completed" : "Return in progress"}
+        </p>
+        <p className="mt-1 text-sm text-muted-foreground">Placed {placedAt}</p>
+      </div>
+    );
+  }
+
   const currentRank = STATUS_RANK[status];
 
   return (
-    <ol className="grid gap-4 sm:grid-cols-3 sm:gap-2">
+    <ol className="grid gap-4 sm:grid-cols-4 sm:gap-2">
       {FLOW.map((step, index) => {
         const stepRank = STATUS_RANK[step.status];
         const complete = currentRank >= stepRank;
-        const active = status === step.status;
+        const active =
+          status === step.status ||
+          (status === "PACKED" && step.status === "CONFIRMED");
 
         return (
           <li

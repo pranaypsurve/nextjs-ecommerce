@@ -15,7 +15,7 @@ export type SessionUser = {
   firstName: string | null;
   lastName: string | null;
   phone: string | null;
-  role: "CUSTOMER" | "ADMIN";
+  role: "CUSTOMER" | "ADMIN" | "SUPPORT";
 };
 
 export async function createSession(userId: string): Promise<void> {

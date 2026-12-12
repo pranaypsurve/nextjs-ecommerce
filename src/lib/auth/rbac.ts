@@ -6,11 +6,12 @@ export type Role = SessionUser["role"];
 export const ROLES = {
   CUSTOMER: "CUSTOMER",
   ADMIN: "ADMIN",
+  SUPPORT: "SUPPORT",
 } as const satisfies Record<string, Role>;
 
 /** Route prefixes gated by role (longest-prefix wins in guards). */
 export const ROUTE_ACCESS = {
-  admin: { prefix: "/admin", roles: [ROLES.ADMIN] as const },
+  admin: { prefix: "/admin", roles: [ROLES.ADMIN, ROLES.SUPPORT] as const },
   account: { prefix: "/account", roles: [ROLES.CUSTOMER, ROLES.ADMIN] as const },
   guestAuth: { paths: ["/login", "/register"] as const },
 } as const;
@@ -29,8 +30,12 @@ export function isAdmin(user: RoleCarrier): boolean {
   return hasRole(user, ROLES.ADMIN);
 }
 
+export function isSupportStaff(user: RoleCarrier): boolean {
+  return hasRole(user, ROLES.ADMIN) || hasRole(user, ROLES.SUPPORT);
+}
+
 export function canAccessAdmin(user: SessionUser | null): boolean {
-  return isAdmin(user);
+  return isSupportStaff(user);
 }
 
 export function canAccessAccount(user: SessionUser | null): boolean {

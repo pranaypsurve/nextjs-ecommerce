@@ -1,7 +1,11 @@
 export type OrderStatus =
   | "pending"
-  | "paid"
-  | "fulfilled"
+  | "confirmed"
+  | "packed"
+  | "shipped"
+  | "delivered"
+  | "return_requested"
+  | "refunded"
   | "cancelled";
 
 export type AdminOrder = {

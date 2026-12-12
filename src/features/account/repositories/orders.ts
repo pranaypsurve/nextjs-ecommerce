@@ -7,7 +7,15 @@ import { formatCurrency } from "@/lib/utils";
 function mapOrder(order: {
   id: string;
   orderNumber: string;
-  status: "PENDING" | "PAID" | "FULFILLED" | "CANCELLED";
+  status:
+    | "PENDING"
+    | "CONFIRMED"
+    | "PACKED"
+    | "SHIPPED"
+    | "DELIVERED"
+    | "RETURN_REQUESTED"
+    | "REFUNDED"
+    | "CANCELLED";
   totalCents: number;
   placedAt: Date;
   itemCount: number;

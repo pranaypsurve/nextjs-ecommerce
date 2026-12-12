@@ -1,6 +1,8 @@
 import { z } from "zod";
 
-const uuidParamSchema = z.string().uuid();
+export const uuidSchema = z.string().uuid();
+
+const uuidParamSchema = uuidSchema;
 
 const guestCartTokenSchema = z.string().regex(/^[a-f0-9]{48}$/i);
 

@@ -9,8 +9,10 @@ import { resolveCheckoutAddress } from "@/features/checkout/lib/resolve-checkout
 import { assertCsrfToken } from "@/lib/csrf";
 import { getCurrentUser } from "@/lib/auth/session";
 import { prisma } from "@/lib/db/prisma";
+import { parseCheckoutPaymentMethod } from "@/features/admin/lib/order-display";
 import { calculateShippingMinor } from "@/lib/commerce/shipping";
 import { STORE_CURRENCY } from "@/lib/money/constants";
+import { sendOrderConfirmationEmail } from "@/lib/email/order-mail";
 import { generateUniqueOrderNumber } from "@/lib/orders/order-number";
 import {
   checkServerRateLimit,
@@ -52,6 +54,9 @@ export async function placeOrderAction(
     );
     const shippingCents = calculateShippingMinor(totalCents);
     const grandTotal = totalCents + shippingCents;
+    const paymentMethod = parseCheckoutPaymentMethod(
+      formData.get("paymentMethod")?.toString(),
+    );
 
     const saveToAddressBook =
       user != null &&
@@ -83,7 +88,15 @@ export async function placeOrderAction(
           orderNumber,
           userId: user?.id ?? null,
           email: address.email,
-          status: "PAID",
+          status: paymentMethod === "COD" ? "PENDING" : "CONFIRMED",
+          paymentStatus: paymentMethod === "COD" ? "PENDING" : "CAPTURED",
+          paymentMethod,
+          gatewayPaymentId:
+            paymentMethod === "ONLINE_DEMO"
+              ? `demo_${orderNumber}`
+              : null,
+          subtotalCents: totalCents,
+          shippingCents,
           totalCents: grandTotal,
           currencyCode: STORE_CURRENCY,
           itemCount: lines.reduce((sum, line) => sum + line.quantity, 0),
@@ -125,6 +138,8 @@ export async function placeOrderAction(
     }
 
     await clearCart();
+
+    void sendOrderConfirmationEmail(orderId).catch(() => {});
 
     if (user) {
       redirect(`/account/orders/${orderId}`);

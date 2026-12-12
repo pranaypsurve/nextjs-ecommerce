@@ -11,6 +11,7 @@ datasource db {
 enum Role {
   CUSTOMER
   ADMIN
+  SUPPORT
 }
 
 enum ProductBadge {
@@ -26,9 +27,39 @@ enum PublishStatus {
 
 enum OrderStatus {
   PENDING
-  PAID
-  FULFILLED
+  CONFIRMED
+  PACKED
+  SHIPPED
+  DELIVERED
+  RETURN_REQUESTED
+  REFUNDED
   CANCELLED
+}
+
+enum OrderPaymentStatus {
+  PENDING
+  CAPTURED
+  PARTIALLY_REFUNDED
+  REFUNDED
+  FAILED
+}
+
+enum FulfillmentStatus {
+  UNFULFILLED
+  PARTIALLY_FULFILLED
+  FULFILLED
+}
+
+enum OrderPaymentMethod {
+  COD
+  ONLINE_DEMO
+}
+
+enum OrderAuditAction {
+  STATUS_CHANGED
+  SHIPPING_UPDATED
+  REFUND_ISSUED
+  INVOICE_DOWNLOADED
 }
 
 model User {
@@ -264,20 +295,67 @@ model Order {
   orderNumber String      @unique
   userId      String?     @db.Uuid
   user        User?       @relation(fields: [userId], references: [id])
-  status      OrderStatus @default(PENDING)
-  totalCents   Int
-  currencyCode String      @default("INR") @db.VarChar(3)
-  email        String
-  itemCount   Int
-  placedAt    DateTime    @default(now()) @db.Timestamptz(3)
-  createdAt   DateTime    @default(now()) @db.Timestamptz(3)
-  updatedAt   DateTime    @updatedAt @db.Timestamptz(3)
-  items            OrderItem[]
-  shippingAddress  OrderAddress?
+  status            OrderStatus         @default(PENDING)
+  paymentStatus     OrderPaymentStatus  @default(PENDING)
+  fulfillmentStatus FulfillmentStatus   @default(UNFULFILLED)
+  paymentMethod     OrderPaymentMethod  @default(ONLINE_DEMO)
+  subtotalCents     Int?
+  shippingCents     Int                 @default(0)
+  totalCents        Int
+  currencyCode      String              @default("INR") @db.VarChar(3)
+  email             String
+  itemCount         Int
+  courierName       String?
+  trackingNumber    String?
+  trackingUrl       String?
+  gatewayPaymentId  String?
+  invoiceNumber     String?
+  shippedAt         DateTime?           @db.Timestamptz(3)
+  deliveredAt       DateTime?           @db.Timestamptz(3)
+  placedAt          DateTime            @default(now()) @db.Timestamptz(3)
+  createdAt         DateTime            @default(now()) @db.Timestamptz(3)
+  updatedAt         DateTime            @updatedAt @db.Timestamptz(3)
+  items             OrderItem[]
+  shippingAddress   OrderAddress?
+  refunds           Refund[]
+  auditLogs         OrderAuditLog[]
 
   @@index([userId, placedAt(sort: Desc)])
   @@index([status])
   @@index([placedAt])
+  @@index([paymentStatus])
+}
+
+model Refund {
+  id                String   @id @default(uuid(7)) @db.Uuid
+  orderId           String   @db.Uuid
+  order             Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  amountCents       Int
+  reason            String   @db.Text
+  gatewayRefundId   String?
+  creditNoteNumber  String?
+  createdById       String?  @db.Uuid
+  createdAt         DateTime @default(now()) @db.Timestamptz(3)
+
+  @@index([orderId])
+  @@index([creditNoteNumber])
+}
+
+model OrderAuditLog {
+  id            String           @id @default(uuid(7)) @db.Uuid
+  orderId       String           @db.Uuid
+  order         Order            @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  action        OrderAuditAction
+  actorId       String?          @db.Uuid
+  actorName     String
+  actorRole     Role
+  ipAddress     String?
+  previousValue Json?
+  newValue      Json?
+  reason        String?          @db.Text
+  createdAt     DateTime         @default(now()) @db.Timestamptz(3)
+
+  @@index([orderId, createdAt(sort: Desc)])
 }
 
 model ReturnReason {

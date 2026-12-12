@@ -333,19 +333,3 @@ export async function createOptionAction(formData: FormData): Promise<void> {
   });
   revalidatePath("/admin/product-options");
 }
-
-export async function updateOrderStatusAction(formData: FormData): Promise<void> {
-  await requireAdmin();
-  await assertCsrfToken(formData.get("csrf")?.toString());
-  const orderId = formData.get("orderId")?.toString();
-  const status = formData.get("status")?.toString();
-  if (!orderId || !status) {
-    return;
-  }
-  await prisma.order.update({
-    where: { id: orderId },
-    data: { status: status as "PENDING" | "PAID" | "FULFILLED" | "CANCELLED" },
-  });
-  revalidatePath("/admin/orders");
-  revalidatePath(`/admin/orders/${orderId}`);
-}

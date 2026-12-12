@@ -7,7 +7,12 @@ import { formatStoreDateTime } from "@/lib/format-date";
 
 export const LOW_STOCK_THRESHOLD = 5;
 
-const REVENUE_STATUSES: OrderStatus[] = ["PAID", "FULFILLED"];
+const REVENUE_STATUSES: OrderStatus[] = [
+  "CONFIRMED",
+  "PACKED",
+  "SHIPPED",
+  "DELIVERED",
+];
 
 export async function getAdminDashboardStats() {
   await connection();
@@ -71,7 +76,8 @@ export async function getAdminDashboardStats() {
   ) as Partial<Record<OrderStatus, number>>;
 
   const pending = countByStatus.PENDING ?? 0;
-  const paid = countByStatus.PAID ?? 0;
+  const confirmed =
+    (countByStatus.CONFIRMED ?? 0) + (countByStatus.PACKED ?? 0);
   const lowStock = variantStocks.filter(
     (v) => v.stock > 0 && v.stock <= LOW_STOCK_THRESHOLD,
   ).length;
@@ -85,8 +91,8 @@ export async function getAdminDashboardStats() {
     revenue7dMinor: revenue7d._sum.totalCents ?? 0,
     orders7d,
     averageOrderMinor: revenueOrders > 0 ? Math.round(revenueMinor / revenueOrders) : 0,
-    ordersOpen: pending + paid,
-    ordersToFulfil: paid,
+    ordersOpen: pending + confirmed,
+    ordersToFulfil: confirmed,
     ordersPending: pending,
     productsCount,
     customersCount,

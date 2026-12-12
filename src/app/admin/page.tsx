@@ -29,15 +29,23 @@ import { cn } from "@/lib/utils";
 
 const statusLabel: Record<string, string> = {
   PENDING: "Pending",
-  PAID: "Paid",
-  FULFILLED: "Fulfilled",
+  CONFIRMED: "Confirmed",
+  PACKED: "Packed",
+  SHIPPED: "Shipped",
+  DELIVERED: "Delivered",
+  RETURN_REQUESTED: "Return req.",
+  REFUNDED: "Refunded",
   CANCELLED: "Cancelled",
 };
 
 const statusTone: Record<string, string> = {
   PENDING: "bg-secondary text-foreground",
-  PAID: "bg-accent/15 text-foreground",
-  FULFILLED: "bg-success/15 text-success",
+  CONFIRMED: "bg-accent/15 text-foreground",
+  PACKED: "bg-accent/10 text-foreground",
+  SHIPPED: "bg-accent/15 text-foreground",
+  DELIVERED: "bg-success/15 text-success",
+  RETURN_REQUESTED: "bg-sale/10 text-sale",
+  REFUNDED: "bg-violet-100 text-violet-900",
   CANCELLED: "bg-sale/10 text-sale",
 };
 
@@ -70,7 +78,7 @@ async function AdminDashboardPageContent() {
     {
       title: "Average order",
       value: formatAdminMoney(stats.averageOrderMinor),
-      hint: "Paid + fulfilled orders",
+      hint: "Confirmed through delivered",
       icon: TrendingUp,
       href: "/admin/orders",
     },
@@ -87,8 +95,8 @@ async function AdminDashboardPageContent() {
     {
       title: "Ready to fulfil",
       count: stats.ordersToFulfil,
-      detail: "Paid orders awaiting shipment",
-      href: "/admin/orders?status=PAID",
+      detail: "Confirmed / packed, awaiting shipment",
+      href: "/admin/orders?status=CONFIRMED",
       icon: PackageCheck,
     },
     {

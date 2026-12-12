@@ -230,6 +230,42 @@ export function CheckoutForm({
         ) : null}
       </div>
 
+      <div>
+        <h2 className="mb-4 flex items-center gap-2.5 text-lg font-semibold">
+          <span className="flex size-6 items-center justify-center rounded-full bg-primary text-xs text-primary-foreground">
+            3
+          </span>
+          Payment
+        </h2>
+        <fieldset className="space-y-3">
+          <legend className="sr-only">Payment method</legend>
+          <label className="flex cursor-pointer items-start gap-3 rounded-lg border border-border/70 p-4 has-checked:border-primary has-checked:bg-secondary/30">
+            <input
+              type="radio"
+              name="paymentMethod"
+              value="ONLINE_DEMO"
+              defaultChecked
+              className="mt-1 size-4"
+            />
+            <span>
+              <span className="block text-sm font-medium">Pay online (demo)</span>
+              <span className="mt-0.5 block text-xs text-muted-foreground">
+                Marked as paid at checkout — connect Razorpay or UPI when you go live.
+              </span>
+            </span>
+          </label>
+          <label className="flex cursor-pointer items-start gap-3 rounded-lg border border-border/70 p-4 has-checked:border-primary has-checked:bg-secondary/30">
+            <input type="radio" name="paymentMethod" value="COD" className="mt-1 size-4" />
+            <span>
+              <span className="block text-sm font-medium">Cash on delivery (COD)</span>
+              <span className="mt-0.5 block text-xs text-muted-foreground">
+                Order stays pending until you confirm payment on delivery.
+              </span>
+            </span>
+          </label>
+        </fieldset>
+      </div>
+
       <div className="space-y-3">
         <Button type="submit" size="lg" className="h-12 w-full text-base" disabled={isPending}>
           {isPending ? (

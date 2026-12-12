@@ -26,9 +26,12 @@ type AdminOrdersPageProps = {
 const TAB_LABELS: Record<OrderStatusFilter, string> = {
   ALL: "All",
   PENDING: "Pending",
-  PAID: "Paid",
-  FULFILLED: "Fulfilled",
+  CONFIRMED: "Confirmed",
+  PACKED: "Packed",
+  SHIPPED: "Shipped",
+  DELIVERED: "Delivered",
   CANCELLED: "Cancelled",
+  REFUNDED: "Refunded",
 };
 
 function ordersHref(status: OrderStatusFilter, q: string): string {
@@ -69,9 +72,9 @@ async function AdminOrdersPageContent({ searchParams }: AdminOrdersPageProps) {
         help={
           <AdminHelpCallout title="Order status flow">
             <p>
-              Typical flow: <strong>PENDING</strong> (placed) →{" "}
-              <strong>PAID</strong> → <strong>FULFILLED</strong> (shipped).
-              Use <strong>CANCELLED</strong> only when the order will not ship.
+              Typical flow: <strong>PENDING</strong> → <strong>CONFIRMED</strong> →{" "}
+              <strong>PACKED</strong> → <strong>SHIPPED</strong> →{" "}
+              <strong>DELIVERED</strong>. Invalid jumps are blocked by the state machine.
             </p>
           </AdminHelpCallout>
         }
