@@ -12,6 +12,7 @@ import {
   type RawSearchParams,
 } from "@/features/products/lib/catalog-query";
 import { listStoreCategories } from "@/features/products/repositories/products";
+import { SITE_DESCRIPTION } from "@/lib/seo/site";
 
 type ProductsPageProps = {
   searchParams: Promise<RawSearchParams>;
@@ -32,8 +33,7 @@ export async function generateMetadata({
 
   return {
     title,
-    description:
-      "Browse the full Meridian collection — apparel, footwear, accessories and home essentials with free delivery over ₹999.",
+    description: SITE_DESCRIPTION,
     alternates: {
       canonical: paged ? `/products?page=${filters.page}` : "/products",
     },

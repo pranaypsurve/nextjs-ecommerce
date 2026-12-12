@@ -25,7 +25,7 @@ export const POLICY_LINKS = [
   {
     slug: "terms-of-use",
     title: "Terms of Use",
-    description: "Rules for browsing and purchasing on Meridian.",
+    description: "Rules for browsing and purchasing on Prasiddhi Collections.",
   },
   {
     slug: "privacy-policy",
@@ -55,7 +55,7 @@ export const POLICY_BODY: Record<
     sections: [
       {
         heading: "Overview",
-        body: "These terms govern your use of the Meridian website and purchases made through it. This is placeholder legal copy for development only.",
+        body: "These terms govern your use of the Prasiddhi Collections website and purchases made through it. This is placeholder legal copy for development only.",
       },
       {
         heading: "Accounts",
@@ -106,7 +106,7 @@ export const POLICY_BODY: Record<
     sections: [
       {
         heading: "Contact",
-        body: "For complaints regarding orders, privacy, or conduct on our platform, email grievance@meridian.example (placeholder) or write to Meridian Customer Care, Mumbai, India.",
+        body: "For complaints regarding orders, privacy, or conduct on our platform, email care@prasiddhi.example (placeholder) or write to Prasiddhi Collections Customer Care, Mumbai, India.",
       },
       {
         heading: "Response time",

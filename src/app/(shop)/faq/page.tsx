@@ -10,7 +10,7 @@ import { faqJsonLd } from "@/lib/seo/structured-data";
 export const metadata: Metadata = {
   title: "FAQs",
   description:
-    "Answers about delivery times, cancellations, payments and tracking your Meridian order.",
+    "Answers about delivery times, cancellations, payments and tracking your Prasiddhi Collections order.",
   alternates: { canonical: "/faq" },
 };
 

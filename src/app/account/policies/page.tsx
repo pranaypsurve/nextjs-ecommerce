@@ -9,7 +9,7 @@ export default function AccountPoliciesPage() {
     <div className="space-y-8">
       <AccountPageHeader
         title="Terms, Policies & Licences"
-        description="Legal information for using Meridian. Placeholder text only."
+        description="Legal information for using Prasiddhi Collections. Placeholder text only."
       />
       <ul className="divide-y divide-border/70 overflow-hidden rounded-xl border border-border/70 bg-card">
         {POLICY_LINKS.map((policy) => (

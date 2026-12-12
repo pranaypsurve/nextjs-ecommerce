@@ -47,7 +47,7 @@ export async function ProfilePageContent() {
     <div className="space-y-8">
       <AccountPageHeader
         title="Your account"
-        description="Profile, security, and saved details for Meridian."
+        description="Profile, security, and saved details for Prasiddhi Collections."
       />
 
       <div className="overflow-hidden rounded-2xl border border-border/70 bg-gradient-to-br from-card via-card to-secondary/35 p-6 shadow-sm sm:flex sm:items-center sm:gap-6 sm:p-8">
@@ -139,7 +139,7 @@ export async function ProfilePageContent() {
 
       <AccountSection
         title="Login & security"
-        description="Password and verification for your Meridian account."
+        description="Password and verification for your Prasiddhi Collections account."
         icon={<ShieldCheck className="size-5" aria-hidden />}
       >
         <div className="grid gap-8 lg:grid-cols-2 lg:gap-10">

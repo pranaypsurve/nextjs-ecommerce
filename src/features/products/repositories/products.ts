@@ -116,7 +116,14 @@ async function listStoreCategoriesUncached(): Promise<StoreCategory[]> {
     },
   });
 
-  return rows
+  const CATEGORY_SLUG_ORDER = [
+    "sarees",
+    "kurti-sets",
+    "kurtis",
+    "dupattas-and-stoles",
+  ];
+
+  const mapped = rows
     .filter((row) => row.products.length > 0)
     .map((row) => ({
       id: row.id,
@@ -126,6 +133,17 @@ async function listStoreCategoriesUncached(): Promise<StoreCategory[]> {
       imageUrl:
         row.products.find((p) => p.images[0]?.url)?.images[0]?.url ?? null,
     }));
+
+  return mapped.sort((a, b) => {
+    const ai = CATEGORY_SLUG_ORDER.indexOf(a.slug);
+    const bi = CATEGORY_SLUG_ORDER.indexOf(b.slug);
+    const aRank = ai === -1 ? 99 : ai;
+    const bRank = bi === -1 ? 99 : bi;
+    if (aRank !== bRank) {
+      return aRank - bRank;
+    }
+    return a.name.localeCompare(b.name);
+  });
 }
 
 const listStoreCategoriesCached = unstable_cache(

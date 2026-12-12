@@ -68,7 +68,7 @@ export function AdminSidebar({ user }: { user?: AdminSidebarUser }) {
       <div className="flex h-14 items-center gap-2 border-b border-border px-4 sm:h-16 sm:px-5">
         <Store className="size-5 shrink-0 text-accent" aria-hidden />
         <span className="min-w-0 flex-1 truncate font-semibold tracking-tight">
-          Meridian Admin
+          Prasiddhi Admin
         </span>
         <Link
           href="/"

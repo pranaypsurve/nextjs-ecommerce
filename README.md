@@ -1,4 +1,4 @@
-# Meridian E‑Commerce (Next.js)
+# Prasiddhi Collections (Next.js)
 
 ## Database (PostgreSQL `ecom`)
 
@@ -21,7 +21,7 @@ After seed:
 
 | Role | Email | Password |
 |------|-------|----------|
-| Admin | `admin@meridian.local` | `Admin123!` |
+| Admin | `admin@prasiddhi.local` | `Admin123!` |
 | Customer (demo) | see seed / `MOCK_CUSTOMERS` | `Customer123!` |
 
 ## Auth & security

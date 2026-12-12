@@ -10,7 +10,7 @@ import { cn } from "@/lib/utils";
 export const metadata: Metadata = {
   title: "Policies",
   description:
-    "Read Meridian's terms of use, privacy policy, return policy and grievance redressal process.",
+    "Read Prasiddhi Collections terms of use, privacy policy, return policy and grievance redressal process.",
   alternates: { canonical: "/policies" },
 };
 

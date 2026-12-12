@@ -5,6 +5,7 @@ import { Store } from "lucide-react";
 
 import { storeBody, storeContainer } from "@/components/store/store-chrome";
 import { redirectAuthenticatedFromGuestAuth } from "@/lib/auth/guards";
+import { SITE_NAME } from "@/lib/seo/site";
 
 export const metadata: Metadata = {
   robots: { index: false, follow: false },
@@ -28,7 +29,7 @@ export default async function AuthLayout({
           className="mb-8 flex items-center gap-2 font-display text-2xl tracking-tight text-foreground transition-opacity hover:opacity-80"
         >
           <Store className="size-5 text-accent" aria-hidden />
-          Meridian
+          {SITE_NAME}
         </Link>
         <div className="w-full max-w-md">{children}</div>
         <p className={`${storeBody} mt-8 text-center`}>

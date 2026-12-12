@@ -14,7 +14,7 @@ import {
   getStoreCategoryBySlug,
   listStoreCategories,
 } from "@/features/products/repositories/products";
-import { absoluteUrl } from "@/lib/seo/site";
+import { absoluteUrl, SITE_NAME } from "@/lib/seo/site";
 
 type CategoryPageProps = {
   params: Promise<{ slug: string }>;
@@ -40,7 +40,7 @@ export async function generateMetadata({
   const paged = filters.page > 1;
   const path = `/category/${category.slug}`;
   const title = paged ? `${category.name} – Page ${filters.page}` : category.name;
-  const description = `Shop ${category.name.toLowerCase()} at Meridian. ${category.productCount} curated ${
+  const description = `Shop ${category.name.toLowerCase()} at ${SITE_NAME}. ${category.productCount} curated ${
     category.productCount === 1 ? "piece" : "pieces"
   } with free delivery over ₹999, secure checkout and easy returns.`;
 
@@ -50,7 +50,7 @@ export async function generateMetadata({
     alternates: { canonical: paged ? `${path}?page=${filters.page}` : path },
     robots: hasNonIndexableFilters(filters) ? { index: false, follow: true } : undefined,
     openGraph: {
-      title: `${title} · Meridian`,
+      title: `${title} · ${SITE_NAME}`,
       description,
       url: absoluteUrl(path),
       images: category.imageUrl ? [{ url: category.imageUrl }] : undefined,

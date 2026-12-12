@@ -12,9 +12,9 @@ export const MOCK_ORDERS: AdminOrder[] = [
   {
     id: "",
     orderNumber: "ORD-2026-A1B2C3",
-    customerName: "Elena Marchand",
-    email: "elena.m@example.com",
-    totalCents: 41800,
+    customerName: "Priya Sharma",
+    email: "priya.sharma@example.com",
+    totalCents: 579800,
     status: "paid",
     placedAt: "2026-03-28T14:22:00.000Z",
     itemCount: 2,
@@ -22,9 +22,9 @@ export const MOCK_ORDERS: AdminOrder[] = [
   {
     id: "",
     orderNumber: "ORD-2026-D4E5F6",
-    customerName: "James Okonkwo",
-    email: "j.okonkwo@example.com",
-    totalCents: 12900,
+    customerName: "Ananya Reddy",
+    email: "ananya.reddy@example.com",
+    totalCents: 129900,
     status: "fulfilled",
     placedAt: "2026-03-27T09:10:00.000Z",
     itemCount: 1,
@@ -32,9 +32,9 @@ export const MOCK_ORDERS: AdminOrder[] = [
   {
     id: "",
     orderNumber: "ORD-2026-G7H8J9",
-    customerName: "Sofia Laurent",
-    email: "sofia.l@example.com",
-    totalCents: 89200,
+    customerName: "Kavya Menon",
+    email: "kavya.menon@example.com",
+    totalCents: 1049700,
     status: "pending",
     placedAt: "2026-03-26T18:45:00.000Z",
     itemCount: 3,
@@ -42,9 +42,9 @@ export const MOCK_ORDERS: AdminOrder[] = [
   {
     id: "",
     orderNumber: "ORD-2026-K2L3M4",
-    customerName: "Noah Patel",
-    email: "noah.patel@example.com",
-    totalCents: 3800,
+    customerName: "Ritu Patel",
+    email: "ritu.patel@example.com",
+    totalCents: 89900,
     status: "cancelled",
     placedAt: "2026-03-25T11:02:00.000Z",
     itemCount: 1,
@@ -54,34 +54,34 @@ export const MOCK_ORDERS: AdminOrder[] = [
 export const MOCK_CUSTOMERS: AdminCustomer[] = [
   {
     id: "cus_001",
-    name: "Elena Marchand",
-    email: "elena.m@example.com",
+    name: "Priya Sharma",
+    email: "priya.sharma@example.com",
     ordersCount: 4,
-    totalSpentCents: 124500,
+    totalSpentCents: 324500,
     joinedAt: "2025-08-12T00:00:00.000Z",
   },
   {
     id: "cus_002",
-    name: "James Okonkwo",
-    email: "j.okonkwo@example.com",
+    name: "Ananya Reddy",
+    email: "ananya.reddy@example.com",
     ordersCount: 2,
-    totalSpentCents: 31700,
+    totalSpentCents: 189700,
     joinedAt: "2025-11-03T00:00:00.000Z",
   },
   {
     id: "cus_003",
-    name: "Sofia Laurent",
-    email: "sofia.l@example.com",
+    name: "Kavya Menon",
+    email: "kavya.menon@example.com",
     ordersCount: 6,
-    totalSpentCents: 210800,
+    totalSpentCents: 612800,
     joinedAt: "2025-06-20T00:00:00.000Z",
   },
   {
     id: "cus_004",
-    name: "Noah Patel",
-    email: "noah.patel@example.com",
+    name: "Ritu Patel",
+    email: "ritu.patel@example.com",
     ordersCount: 1,
-    totalSpentCents: 3800,
+    totalSpentCents: 89900,
     joinedAt: "2026-02-14T00:00:00.000Z",
   },
 ];
@@ -89,33 +89,41 @@ export const MOCK_CUSTOMERS: AdminCustomer[] = [
 export const MOCK_COLLECTIONS: AdminCollection[] = [
   {
     id: "col_01",
-    name: "Spring Atelier",
-    handle: "spring-atelier",
-    productCount: 12,
-    status: "active",
-  },
-  {
-    id: "col_02",
-    name: "Essential Icons",
-    handle: "essential-icons",
+    name: "Festive Edit",
+    handle: "festive-edit",
     productCount: 8,
     status: "active",
   },
   {
+    id: "col_02",
+    name: "Everyday Kurtis",
+    handle: "everyday-kurtis",
+    productCount: 6,
+    status: "active",
+  },
+  {
     id: "col_03",
-    name: "Fine Jewelry Edit",
-    handle: "fine-jewelry-edit",
-    productCount: 5,
+    name: "Wedding Guest",
+    handle: "wedding-guest",
+    productCount: 4,
     status: "draft",
   },
 ];
+
+function categorySlug(name: string): string {
+  return name
+    .toLowerCase()
+    .replace(/&/g, "and")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
 
 export const MOCK_ADMIN_CATEGORIES: AdminCategory[] = CATEGORIES.filter(
   (c) => c !== "All",
 ).map((name, index) => ({
   id: `cat_${index + 1}`,
   name,
-  slug: name.toLowerCase().replace(/\s+/g, "-"),
+  slug: categorySlug(name),
   productCount: MOCK_PRODUCTS.filter((p) => p.category === name).length,
 }));
 
@@ -124,24 +132,30 @@ export const MOCK_OPTIONS: AdminOptionValue[] = [
     id: "opt_size",
     label: "Size",
     type: "size",
-    values: ["XS", "S", "M", "L", "XL", "8", "9", "10", "40mm", "42mm", "One Size"],
+    values: ["XS", "S", "M", "L", "XL", "XXL", "Free Size"],
   },
   {
     id: "opt_color",
     label: "Color",
     type: "color",
     values: [
-      "Black",
-      "White",
-      "Charcoal",
-      "Camel",
+      "Indigo",
+      "Mustard",
       "Ivory",
-      "Ocean",
-      "Brown",
-      "Silver",
-      "Graphite",
-      "Forest",
-      "Rust",
+      "Rose",
+      "Wine",
+      "Emerald",
+      "Maroon",
+      "Teal",
+      "Plum",
+      "Mint",
+      "Navy",
+      "Blush",
+      "Berry",
+      "Lavender",
+      "Jamuni",
+      "Gold",
+      "Champagne",
     ],
   },
 ];

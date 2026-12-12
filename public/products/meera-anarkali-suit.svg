@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1000" viewBox="0 0 800 1000" role="img" aria-label="Anarkali">
+  <rect width="800" height="1000" fill="#ecfdf5"/>
+  <rect x="120" y="80" width="560" height="840" rx="24" fill="#0f766e" opacity="0.12"/><ellipse cx="400" cy="220" rx="120" ry="40" fill="#0f766e" opacity="0.9"/><path d="M280 240 L520 240 L580 900 L220 900 Z" fill="#0f766e" opacity="0.75"/>
+  <text x="400" y="960" text-anchor="middle" font-family="Georgia, serif" font-size="28" fill="#0f766e" opacity="0.6">Prasiddhi</text>
+</svg>

@@ -4,6 +4,7 @@ import { Suspense } from "react";
 import { HomeDynamicSections } from "@/features/products/components/home-dynamic-sections";
 import { HomeDynamicSectionsFallback } from "@/features/products/components/home-dynamic-sections-fallback";
 import { HomeHero } from "@/features/products/components/home-hero";
+import { HomeTrustStrip } from "@/features/products/components/home-trust-strip";
 import { JsonLd } from "@/lib/seo/json-ld";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_TAGLINE } from "@/lib/seo/site";
 import { organizationJsonLd, websiteJsonLd } from "@/lib/seo/structured-data";
@@ -19,6 +20,7 @@ export default function HomePage() {
     <>
       <JsonLd data={[organizationJsonLd(), websiteJsonLd()]} />
       <HomeHero />
+      <HomeTrustStrip />
       <Suspense fallback={<HomeDynamicSectionsFallback />}>
         <HomeDynamicSections />
       </Suspense>

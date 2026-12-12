@@ -1,18 +1,19 @@
 import Link from "next/link";
-import { RotateCcw, ShieldCheck, Truck } from "lucide-react";
+import { MessageCircle, RotateCcw, ShieldCheck, Truck } from "lucide-react";
 
 import { CopyrightYear } from "@/components/layout/copyright-year";
 import { storeBody, storeContainer } from "@/components/store/store-chrome";
 import { FREE_SHIPPING_THRESHOLD_MINOR } from "@/lib/commerce/shipping";
+import { SITE_NAME, STORE_WHATSAPP_URL } from "@/lib/seo/site";
 import { cn, formatCurrency } from "@/lib/utils";
 
 const footerColumns = [
   {
     title: "Shop",
     links: [
-      { href: "/products", label: "All products" },
-      { href: "/products?sort=newest", label: "New arrivals" },
-      { href: "/products?sale=1", label: "Sale" },
+      { href: "/category/sarees", label: "Sarees" },
+      { href: "/category/kurti-sets", label: "Kurti sets" },
+      { href: "/products?sale=1", label: "Offers" },
       { href: "/cart", label: "Shopping bag" },
     ],
   },
@@ -76,11 +77,22 @@ export function Footer() {
       <div className={cn(storeContainer, "py-12 sm:py-14")}>
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-5">
           <div className="lg:col-span-2">
-            <p className="font-display text-2xl">Meridian</p>
+            <p className="font-display text-2xl">{SITE_NAME}</p>
             <p className={cn(storeBody, "mt-3 max-w-sm")}>
-              Modern essentials for everyday life — apparel, footwear,
-              accessories and home pieces, chosen for quality and made to last.
+              Sarees, kurta sets and kurtis for the modern Indian woman — festive
+              offers, trusted fabrics, and room to grow with you.
             </p>
+            {STORE_WHATSAPP_URL ? (
+              <a
+                href={STORE_WHATSAPP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-foreground underline-offset-4 hover:underline"
+              >
+                <MessageCircle className="size-4 text-success" aria-hidden />
+                Chat on WhatsApp
+              </a>
+            ) : null}
           </div>
           {footerColumns.map((column) => (
             <nav key={column.title} aria-label={column.title}>
@@ -103,7 +115,7 @@ export function Footer() {
 
         <div className="mt-12 flex flex-col gap-2 border-t border-border/60 pt-6 sm:flex-row sm:items-center sm:justify-between">
           <p className={storeBody}>
-            © <CopyrightYear /> Meridian. All rights reserved.
+            © <CopyrightYear /> {SITE_NAME}. All rights reserved.
           </p>
           <p className={storeBody}>Prices in INR · Inclusive of all taxes</p>
         </div>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1000" viewBox="0 0 800 1000" role="img" aria-label="Co-ord">
+  <rect width="800" height="1000" fill="#fffbeb"/>
+  <rect x="120" y="80" width="560" height="840" rx="24" fill="#b45309" opacity="0.12"/><rect x="280" y="150" width="240" height="280" rx="16" fill="#b45309" opacity="0.75"/><rect x="300" y="450" width="200" height="380" rx="12" fill="#b45309" opacity="0.55"/>
+  <text x="400" y="960" text-anchor="middle" font-family="Georgia, serif" font-size="28" fill="#b45309" opacity="0.6">Prasiddhi</text>
+</svg>

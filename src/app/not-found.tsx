@@ -4,6 +4,7 @@ import { Store } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { storeBody, storeContainer } from "@/components/store/store-chrome";
+import { SITE_NAME } from "@/lib/seo/site";
 import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
@@ -24,7 +25,7 @@ export default function NotFound() {
       <div className={cn(storeContainer, "flex flex-1 flex-col items-center justify-center py-16 text-center")}>
         <Link href="/" className="mb-10 flex items-center gap-2 font-display text-2xl">
           <Store className="size-5 text-accent" aria-hidden />
-          Meridian
+          {SITE_NAME}
         </Link>
         <p className="text-sm font-medium tracking-widest text-accent">404</p>
         <h1 className="mt-2 font-display text-4xl tracking-tight sm:text-5xl">

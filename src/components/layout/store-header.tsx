@@ -33,6 +33,7 @@ import {
 import { CartDrawer } from "@/features/cart/components/cart-drawer";
 import { useCart } from "@/features/cart/components/cart-provider";
 import { FREE_SHIPPING_THRESHOLD_MINOR } from "@/lib/commerce/shipping";
+import { SITE_NAME, SITE_NAME_SHORT } from "@/lib/seo/site";
 import { cn, formatCurrency } from "@/lib/utils";
 
 export type HeaderCategory = { name: string; slug: string };
@@ -48,14 +49,15 @@ function Logo({ className }: { className?: string }) {
   return (
     <Link
       href="/"
-      aria-label="Meridian home"
+      aria-label={`${SITE_NAME} home`}
       className={cn(
-        "flex items-center gap-2 font-display text-xl tracking-tight text-foreground transition-opacity hover:opacity-80",
+        "flex items-center gap-2 font-display text-lg tracking-tight text-foreground transition-opacity hover:opacity-80 sm:text-xl",
         className,
       )}
     >
-      <Store className="size-5 text-accent" aria-hidden />
-      Meridian
+      <Store className="size-5 shrink-0 text-accent" aria-hidden />
+      <span className="sm:hidden">{SITE_NAME_SHORT}</span>
+      <span className="hidden sm:inline">{SITE_NAME}</span>
     </Link>
   );
 }
@@ -114,10 +116,10 @@ export function StoreHeader({ user = null, categories = [] }: StoreHeaderProps) 
         >
           <Truck className="size-4 shrink-0" aria-hidden />
           <p className="line-clamp-1">
-            Free delivery on orders over {formatCurrency(FREE_SHIPPING_THRESHOLD_MINOR)}{" "}
-            ·{" "}
-            <Link href="/products" className="underline underline-offset-2">
-              Shop now
+            Up to 70% off on sarees & kurta sets · Free delivery over{" "}
+            {formatCurrency(FREE_SHIPPING_THRESHOLD_MINOR)} ·{" "}
+            <Link href="/products?sale=1" className="underline underline-offset-2">
+              Shop offers
             </Link>
           </p>
         </div>
@@ -145,7 +147,7 @@ export function StoreHeader({ user = null, categories = [] }: StoreHeaderProps) 
               </SheetTrigger>
               <SheetContent side="left" className="w-[min(100%,20rem)] overflow-y-auto">
                 <SheetHeader>
-                  <SheetTitle className="font-display text-xl">Meridian</SheetTitle>
+                  <SheetTitle className="font-display text-xl">{SITE_NAME}</SheetTitle>
                   <SheetDescription className="sr-only">
                     Site navigation
                   </SheetDescription>

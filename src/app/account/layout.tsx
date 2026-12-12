@@ -7,9 +7,10 @@ import { StoreHeader } from "@/components/layout/store-header";
 import { AccountShell } from "@/features/account/components/account-shell";
 import { listStoreCategories } from "@/features/products/repositories/products";
 import { requireAuthenticatedUser } from "@/lib/auth/guards";
+import { SITE_NAME } from "@/lib/seo/site";
 
 export const metadata: Metadata = {
-  title: { default: "My account", template: "%s · My account · Meridian" },
+  title: { default: "My account", template: `%s · My account · ${SITE_NAME}` },
   robots: { index: false, follow: false },
 };
 

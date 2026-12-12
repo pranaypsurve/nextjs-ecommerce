@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1000" viewBox="0 0 800 1000" role="img" aria-label="Suit">
+  <rect width="800" height="1000" fill="#f0fdfa"/>
+  <rect x="120" y="80" width="560" height="840" rx="24" fill="#14b8a6" opacity="0.12"/><path d="M300 170 L500 170 L520 420 L480 900 L320 900 L280 420 Z" fill="#14b8a6" opacity="0.8"/>
+  <text x="400" y="960" text-anchor="middle" font-family="Georgia, serif" font-size="28" fill="#14b8a6" opacity="0.6">Prasiddhi</text>
+</svg>

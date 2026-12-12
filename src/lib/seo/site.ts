@@ -1,9 +1,16 @@
-export const SITE_NAME = "Meridian";
+export const SITE_NAME = "Prasiddhi Collections";
 
-export const SITE_TAGLINE = "Modern essentials, thoughtfully curated";
+/** Logo / compact header when space is tight */
+export const SITE_NAME_SHORT = "Prasiddhi";
+
+export const SITE_TAGLINE = "Sarees & kurta sets for every celebration";
 
 export const SITE_DESCRIPTION =
-  "Shop curated apparel, footwear, accessories and home essentials at Meridian. Free delivery across India on orders over ₹999, easy returns and secure checkout.";
+  "Shop Banarasi sarees, kurta sets, kurtis and dupattas at Prasiddhi Collections — women’s ethnic wear with festive offers, free delivery over ₹999 and easy returns across India.";
+
+/** Optional: set NEXT_PUBLIC_WHATSAPP_URL=https://wa.me/91XXXXXXXXXX in production */
+export const STORE_WHATSAPP_URL =
+  process.env.NEXT_PUBLIC_WHATSAPP_URL?.trim() || null;
 
 function normalizeSiteUrl(raw: string | undefined): string {
   const fallback = "http://localhost:3000";

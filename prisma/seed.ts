@@ -11,7 +11,6 @@ import { MOCK_PRODUCTS } from "../src/features/products/data/mock-products";
 import {
   REGION_IDS,
 } from "../src/lib/commerce/regions";
-import { seedConfigurableSampleProducts } from "../src/lib/commerce/seed-samples";
 import {
   syncProductCatalogPrice,
   upsertVariantPrice,
@@ -39,14 +38,50 @@ function toDbBadge(
 }
 
 function slugify(value: string): string {
-  return value.toLowerCase().replace(/\s+/g, "-");
+  return value
+    .toLowerCase()
+    .replace(/&/g, "and")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
+
+async function purgeLegacyCatalog() {
+  const validProductSlugs = MOCK_PRODUCTS.map((product) => product.slug);
+  const validCategorySlugs = Array.from(
+    new Set(MOCK_PRODUCTS.map((product) => slugify(product.category))),
+  );
+  const validCollectionHandles = MOCK_COLLECTIONS.map(
+    (collection) => collection.handle,
+  );
+  const removedAt = new Date();
+
+  await prisma.product.updateMany({
+    where: { slug: { notIn: validProductSlugs }, deletedAt: null },
+    data: { deletedAt: removedAt, status: PublishStatus.DRAFT },
+  });
+
+  await prisma.category.updateMany({
+    where: { slug: { notIn: validCategorySlugs }, deletedAt: null },
+    data: { deletedAt: removedAt },
+  });
+
+  await prisma.collection.updateMany({
+    where: { handle: { notIn: validCollectionHandles }, deletedAt: null },
+    data: { deletedAt: removedAt },
+  });
+
+  const sampleSlugs = ["sample-band"];
+  await prisma.product.updateMany({
+    where: { slug: { in: sampleSlugs }, deletedAt: null },
+    data: { deletedAt: removedAt, status: PublishStatus.DRAFT },
+  });
 }
 
 async function seedUsers() {
   const adminPassword = await bcrypt.hash("Admin123!", 12);
-  const adminName = splitFullName("Meridian Admin");
+  const adminName = splitFullName("Prasiddhi Admin");
   await prisma.user.upsert({
-    where: { email: "admin@meridian.local" },
+    where: { email: "admin@prasiddhi.local" },
     update: {
       firstName: adminName.firstName,
       lastName: adminName.lastName,
@@ -55,7 +90,7 @@ async function seedUsers() {
       deletedAt: null,
     },
     create: {
-      email: "admin@meridian.local",
+      email: "admin@prasiddhi.local",
       firstName: adminName.firstName,
       lastName: adminName.lastName,
       role: Role.ADMIN,
@@ -330,20 +365,6 @@ async function seedRegions() {
   });
 }
 
-async function seedMedusaSampleProducts() {
-  const existing = await prisma.product.findUnique({
-    where: { slug: "sample-band" },
-    select: { id: true },
-  });
-  if (existing) {
-    return;
-  }
-  await seedConfigurableSampleProducts({
-    india: REGION_IDS.india,
-    us: REGION_IDS.us,
-  });
-}
-
 /** Drop legacy demo hotlinks (e.g. Unsplash); storefront uses placeholder until you add `/public` assets. */
 async function stripRemoteProductImages() {
   await prisma.productImage.deleteMany({
@@ -358,11 +379,11 @@ async function stripRemoteProductImages() {
 
 async function main() {
   await stripRemoteProductImages();
+  await purgeLegacyCatalog();
   await seedUsers();
   await seedRegions();
   await seedCatalog();
   await seedCollectionsAndOptions();
-  await seedMedusaSampleProducts();
   await seedOrders();
   await seedReasons();
 }

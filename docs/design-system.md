@@ -1,6 +1,6 @@
-# Meridian design system & UX/SEO brief
+# Prasiddhi Collections design system & UX/SEO brief
 
-Brand: **Meridian** — modern lifestyle store (apparel, footwear, accessories, home), INR, India-first.
+Brand: **Prasiddhi Collections** — women’s clothing (kurtis, sarees, suits, dresses, co-ords), INR, India-first.
 Direction: **calm editorial commerce** — warm ivory canvas, charcoal ink, champagne-gold accent, generous whitespace, image-led.
 
 ## 1. Benchmarks and what we borrow
@@ -109,7 +109,7 @@ Direction: **calm editorial commerce** — warm ivory canvas, charcoal ink, cham
 ## 5. SEO
 
 ### Keep (do)
-- Unique `<title>` + meta description per page (template: `%s · Meridian`).
+- Unique `<title>` + meta description per page (template: `%s · Prasiddhi Collections`).
 - `metadataBase`, canonical URLs, Open Graph + Twitter cards (product image).
 - Structured data: `Organization`, `WebSite` + SearchAction, `Product`+`Offer`, `BreadcrumbList`, `FAQPage`.
 - `sitemap.xml` (home, categories, products, policies, FAQ) + `robots.txt`.

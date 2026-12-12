@@ -23,6 +23,7 @@ import {
   type StoreCategory,
 } from "@/features/products/repositories/products";
 import { JsonLd } from "@/lib/seo/json-ld";
+import { SITE_NAME } from "@/lib/seo/site";
 import { itemListJsonLd } from "@/lib/seo/structured-data";
 import { cn, formatCurrency } from "@/lib/utils";
 import type { SortOption } from "@/types";
@@ -103,8 +104,8 @@ export async function CatalogView({
         {!filters.q ? (
           <p className={cn(storeBody, "mt-2 max-w-2xl")}>
             {category
-              ? `Shop ${category.name.toLowerCase()} from Meridian — curated pieces with free delivery over ₹999 and easy returns.`
-              : "Everything in one place. Filter by category, price and availability to find what you need."}
+              ? `Shop ${category.name.toLowerCase()} from ${SITE_NAME} — women’s styles with free delivery over ₹999 and easy returns.`
+              : "Our full women’s edit in one place. Filter by category, price and availability to find your fit."}
           </p>
         ) : null}
       </header>

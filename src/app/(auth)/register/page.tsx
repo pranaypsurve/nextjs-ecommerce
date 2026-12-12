@@ -19,7 +19,7 @@ export default function RegisterPage() {
       <CardHeader>
         <CardTitle>Create your account</CardTitle>
         <CardDescription>
-          Join Meridian for faster checkout and order tracking.
+          Join Prasiddhi Collections for faster checkout and order tracking.
         </CardDescription>
       </CardHeader>
       <CardContent>
