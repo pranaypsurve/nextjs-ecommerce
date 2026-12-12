@@ -129,13 +129,16 @@ async function seedCatalog() {
     });
 
     await prisma.productImage.deleteMany({ where: { productId: record.id } });
-    await prisma.productImage.createMany({
-      data: product.images.map((url, index) => ({
-        productId: record.id,
-        url,
-        sortOrder: index,
-      })),
-    });
+    const localImages = product.images.filter((url) => url.trim().startsWith("/"));
+    if (localImages.length > 0) {
+      await prisma.productImage.createMany({
+        data: localImages.map((url, index) => ({
+          productId: record.id,
+          url,
+          sortOrder: index,
+        })),
+      });
+    }
 
     for (const variant of product.variants) {
       const sku = `${record.id}-${variant.id}`;
@@ -341,7 +344,20 @@ async function seedMedusaSampleProducts() {
   });
 }
 
+/** Drop legacy demo hotlinks (e.g. Unsplash); storefront uses placeholder until you add `/public` assets. */
+async function stripRemoteProductImages() {
+  await prisma.productImage.deleteMany({
+    where: {
+      OR: [
+        { url: { startsWith: "http://" } },
+        { url: { startsWith: "https://" } },
+      ],
+    },
+  });
+}
+
 async function main() {
+  await stripRemoteProductImages();
   await seedUsers();
   await seedRegions();
   await seedCatalog();

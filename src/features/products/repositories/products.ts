@@ -1,3 +1,6 @@
+import { cache } from "react";
+import { unstable_cache } from "next/cache";
+
 import { prisma } from "@/lib/db/prisma";
 import {
   catalogProductInclude,
@@ -28,6 +31,19 @@ export async function listProducts(): Promise<Product[]> {
       where: catalogWhere,
       include: catalogProductInclude,
       orderBy: { createdAt: "desc" },
+    }),
+  );
+  return toProductList(rows as ProductWithRelations[]);
+}
+
+/** Home / hero — avoids loading the full catalog. */
+export async function listRecentProducts(limit: number): Promise<Product[]> {
+  const rows = await sortCatalogProductRelationsList(
+    await prisma.product.findMany({
+      where: catalogWhere,
+      include: catalogProductInclude,
+      orderBy: { createdAt: "desc" },
+      take: Math.min(Math.max(limit, 1), 48),
     }),
   );
   return toProductList(rows as ProductWithRelations[]);
@@ -68,8 +84,7 @@ export type StoreCategory = {
   imageUrl: string | null;
 };
 
-/** Categories that have at least one purchasable product. */
-export async function listStoreCategories(): Promise<StoreCategory[]> {
+async function listStoreCategoriesUncached(): Promise<StoreCategory[]> {
   const rows = await prisma.category.findMany({
     where: { deletedAt: null },
     orderBy: { name: "asc" },
@@ -102,6 +117,17 @@ export async function listStoreCategories(): Promise<StoreCategory[]> {
         row.products.find((p) => p.images[0]?.url)?.images[0]?.url ?? null,
     }));
 }
+
+const listStoreCategoriesCached = unstable_cache(
+  listStoreCategoriesUncached,
+  ["store-categories"],
+  { revalidate: 120, tags: ["catalog"] },
+);
+
+/** Categories that have at least one purchasable product. */
+export const listStoreCategories = cache(async (): Promise<StoreCategory[]> =>
+  listStoreCategoriesCached(),
+);
 
 export async function getStoreCategoryBySlug(
   slug: string,

@@ -13,6 +13,7 @@ function withVariantPricing(
   }));
 }
 
+/** Demo catalog — images omitted until you host assets (uses /products/placeholder.svg in UI). */
 export const MOCK_PRODUCTS: Product[] = withVariantPricing([
   {
     id: "prod_001",
@@ -23,10 +24,7 @@ export const MOCK_PRODUCTS: Product[] = withVariantPricing([
     priceCents: 12900,
     compareAtCents: 15900,
     category: "Footwear",
-    images: [
-      "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=800&q=80",
-      "https://images.unsplash.com/photo-1460353589841-61d577baed27?w=800&q=80",
-    ],
+    images: [],
     badge: "Sale",
     variants: [
       { id: "v1", size: "8", color: "Black", colorHex: "#171717", stock: 12 },
@@ -44,10 +42,7 @@ export const MOCK_PRODUCTS: Product[] = withVariantPricing([
       "Tailored double-breasted silhouette in Italian merino blend. Fully lined for crisp cold-weather layering.",
     priceCents: 28900,
     category: "Outerwear",
-    images: [
-      "https://images.unsplash.com/photo-1539533018447-63fcce2678e3?w=800&q=80",
-      "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=800&q=80",
-    ],
+    images: [],
     badge: "New",
     variants: [
       { id: "v4", size: "S", color: "Charcoal", colorHex: "#525252", stock: 6 },
@@ -65,9 +60,7 @@ export const MOCK_PRODUCTS: Product[] = withVariantPricing([
       "Set of two matte stoneware mugs with ergonomic handles. Microwave and dishwasher safe.",
     priceCents: 4200,
     category: "Home",
-    images: [
-      "https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?w=800&q=80",
-    ],
+    images: [],
     variants: [
       { id: "v7", size: "One Size", color: "Sand", colorHex: "#d6d3c4", stock: 30 },
       { id: "v8", size: "One Size", color: "Slate", colorHex: "#64748b", stock: 22 },
@@ -84,9 +77,7 @@ export const MOCK_PRODUCTS: Product[] = withVariantPricing([
     priceCents: 19800,
     compareAtCents: 22000,
     category: "Accessories",
-    images: [
-      "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=800&q=80",
-    ],
+    images: [],
     badge: "Sale",
     variants: [
       { id: "v9", size: "One Size", color: "Brown", colorHex: "#78350f", stock: 9 },
@@ -102,9 +93,7 @@ export const MOCK_PRODUCTS: Product[] = withVariantPricing([
       "Relaxed fit shirt in premium European linen. Breathable weave for warm climates.",
     priceCents: 8900,
     category: "Apparel",
-    images: [
-      "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=800&q=80",
-    ],
+    images: [],
     badge: "New",
     variants: [
       { id: "v10", size: "S", color: "Ivory", colorHex: "#fafaf9", stock: 11 },
@@ -122,9 +111,7 @@ export const MOCK_PRODUCTS: Product[] = withVariantPricing([
       "Active noise cancellation with 32-hour total battery life. IPX4 sweat resistance for workouts.",
     priceCents: 14900,
     category: "Electronics",
-    images: [
-      "https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=800&q=80",
-    ],
+    images: [],
     variants: [
       { id: "v13", size: "One Size", color: "Midnight", colorHex: "#1e293b", stock: 0 },
     ],
@@ -139,9 +126,7 @@ export const MOCK_PRODUCTS: Product[] = withVariantPricing([
       "Minimalist analog with sapphire crystal and Japanese movement. 100m water resistance.",
     priceCents: 34900,
     category: "Accessories",
-    images: [
-      "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=800&q=80",
-    ],
+    images: [],
     badge: "New",
     variants: [
       { id: "v14", size: "40mm", color: "Silver", colorHex: "#a8a29e", stock: 5 },
@@ -158,9 +143,7 @@ export const MOCK_PRODUCTS: Product[] = withVariantPricing([
       "GOTS-certified organic cotton with garment-dyed finish. Pre-shrunk classic crew neck.",
     priceCents: 3800,
     category: "Apparel",
-    images: [
-      "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=800&q=80",
-    ],
+    images: [],
     variants: [
       { id: "v16", size: "S", color: "Forest", colorHex: "#166534", stock: 20 },
       { id: "v17", size: "M", color: "Forest", colorHex: "#166534", stock: 25 },

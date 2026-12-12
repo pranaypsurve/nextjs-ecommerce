@@ -2,14 +2,14 @@ import { cache } from "react";
 
 import { discountPercent } from "@/features/products/lib/catalog-query";
 import {
-  listProducts,
+  listRecentProducts,
   listStoreCategories,
 } from "@/features/products/repositories/products";
 
 /** One DB round-trip per request even when several home sections need the data. */
 export const getHomeData = cache(async () => {
   const [products, categories] = await Promise.all([
-    listProducts(),
+    listRecentProducts(24),
     listStoreCategories(),
   ]);
 

@@ -32,9 +32,8 @@ export async function getCsrfToken(): Promise<string> {
     return fromMiddleware;
   }
 
-  throw new Error(
-    "CSRF token unavailable. Ensure middleware sets the CSRF cookie.",
-  );
+  // First visit: middleware may have only queued Set-Cookie (no header forwarded).
+  return issueCsrfToken();
 }
 
 export async function assertCsrfToken(submitted: string | null | undefined): Promise<void> {

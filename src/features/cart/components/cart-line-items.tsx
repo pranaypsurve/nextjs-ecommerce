@@ -6,7 +6,10 @@ import { Minus, Plus, Trash2 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { primaryProductImage } from "@/features/products/lib/product-image";
+import {
+  optimizedImageUrl,
+  primaryProductImage,
+} from "@/features/products/lib/product-image";
 import { cn, formatCurrency } from "@/lib/utils";
 
 import type { CartLineItem } from "@/features/cart/types";
@@ -29,7 +32,10 @@ export function CartLineItems({
   return (
     <ul className={cn("space-y-3", compact && "space-y-4")}>
       {items.map((line) => {
-        const imageSrc = primaryProductImage([line.image]);
+        const imageSrc = optimizedImageUrl(
+          primaryProductImage([line.image]),
+          "thumb",
+        );
         return (
           <li
             key={line.id}

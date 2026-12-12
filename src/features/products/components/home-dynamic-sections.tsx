@@ -10,7 +10,10 @@ import {
 import { Button } from "@/components/ui/button";
 import { ProductGrid } from "@/features/products/components/product-grid";
 import { getHomeData } from "@/features/products/lib/home-data";
-import { PRODUCT_IMAGE_PLACEHOLDER } from "@/features/products/lib/product-image";
+import {
+  optimizedImageUrl,
+  PRODUCT_IMAGE_PLACEHOLDER,
+} from "@/features/products/lib/product-image";
 import { cn } from "@/lib/utils";
 
 function SectionHeader({
@@ -75,16 +78,20 @@ export async function HomeDynamicSections() {
             hrefLabel="All products"
           />
           <ul className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3 xl:grid-cols-6">
-            {categories.slice(0, 6).map((category) => (
+            {categories.slice(0, 6).map((category, index) => (
               <li key={category.id}>
                 <Link
                   href={`/category/${category.slug}`}
                   className="group relative block aspect-[4/5] overflow-hidden rounded-xl bg-muted"
                 >
                   <Image
-                    src={category.imageUrl ?? PRODUCT_IMAGE_PLACEHOLDER}
+                    src={optimizedImageUrl(
+                      category.imageUrl ?? PRODUCT_IMAGE_PLACEHOLDER,
+                      "category",
+                    )}
                     alt=""
                     fill
+                    priority={index < 2}
                     sizes="(max-width: 640px) 50vw, (max-width: 1280px) 33vw, 16vw"
                     className="object-cover transition duration-500 group-hover:scale-105"
                   />
@@ -119,7 +126,7 @@ export async function HomeDynamicSections() {
             description="Fresh in this week."
             href="/products?sort=newest"
           />
-          <ProductGrid products={newArrivals} priorityCount={0} />
+          <ProductGrid products={newArrivals} priorityCount={4} />
         </section>
       ) : null}
 

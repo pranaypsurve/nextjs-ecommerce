@@ -18,6 +18,9 @@ const PUBLIC_PATHS = [
   "/checkout",
   "/login",
   "/register",
+  "/faq",
+  "/policies",
+  "/forbidden",
   "/api/health",
 ];
 
@@ -27,6 +30,8 @@ function isPublicPath(pathname: string): boolean {
   }
   if (
     pathname.startsWith("/products/") ||
+    pathname.startsWith("/category/") ||
+    pathname.startsWith("/policies/") ||
     pathname.startsWith("/checkout/") ||
     pathname.startsWith("/api/health") ||
     pathname.startsWith("/api/store/")
@@ -42,10 +47,13 @@ function withCsrf(request: NextRequest, response: NextResponse): NextResponse {
   }
 
   const token = generateCsrfTokenBytes();
-  const isDocumentPassThrough =
-    response.status === 200 && !response.headers.get("location");
+  const isRedirect = Boolean(response.headers.get("location"));
+  const isJsonBody =
+    response.headers.get("content-type")?.includes("application/json") ?? false;
 
-  if (isDocumentPassThrough) {
+  // HTML/App Router: forward token on the request so RSC can read it before Set-Cookie round-trips.
+  // Do not rely on response.status === 200 — NextResponse.next() often has status 0 in middleware.
+  if (!isRedirect && !isJsonBody) {
     const requestHeaders = new Headers(request.headers);
     requestHeaders.set(CSRF_REQUEST_HEADER, token);
     const next = NextResponse.next({ request: { headers: requestHeaders } });

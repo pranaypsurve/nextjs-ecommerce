@@ -285,7 +285,7 @@ export function AdminCreateProductWizard({
                 <Input value={slug} onChange={(e) => setSlug(e.target.value)} placeholder={slugPreview} />
               </Field>
               <Field label="Media URL">
-                <Input value={imageUrl} onChange={(e) => setImageUrl(e.target.value)} placeholder="https://…" />
+                <Input value={imageUrl} onChange={(e) => setImageUrl(e.target.value)} placeholder="/products/your-image.jpg (optional)" />
               </Field>
               <Field label="Description" className="sm:col-span-2">
                 <textarea

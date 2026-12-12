@@ -6,7 +6,10 @@ import { ArrowRight, Check } from "lucide-react";
 import { storeContainer } from "@/components/store/store-chrome";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
-import { primaryProductImage } from "@/features/products/lib/product-image";
+import {
+  optimizedImageUrl,
+  primaryProductImage,
+} from "@/features/products/lib/product-image";
 import { getHomeData } from "@/features/products/lib/home-data";
 import { FREE_SHIPPING_THRESHOLD_MINOR } from "@/lib/commerce/shipping";
 import { cn, formatCurrency } from "@/lib/utils";
@@ -17,7 +20,14 @@ async function HeroCollage() {
   const { products } = await getHomeData();
   const pics = products
     .slice(0, 3)
-    .map((p) => ({ src: primaryProductImage(p.images), alt: p.name }));
+    .map((p, i) => ({
+      src: optimizedImageUrl(
+        primaryProductImage(p.images),
+        i === 0 ? "hero" : "card",
+      ),
+      alt: p.name,
+      priority: i === 0,
+    }));
 
   if (pics.length === 0) {
     return <HeroCollageFallback />;
@@ -30,7 +40,7 @@ async function HeroCollage() {
           src={pics[0]!.src}
           alt={pics[0]!.alt}
           fill
-          priority
+          priority={pics[0]!.priority}
           sizes="(max-width: 1024px) 50vw, 28vw"
           className="object-cover"
         />
@@ -41,6 +51,7 @@ async function HeroCollage() {
             src={pic.src}
             alt={pic.alt}
             fill
+            loading="lazy"
             sizes="(max-width: 1024px) 50vw, 20vw"
             className="object-cover"
           />

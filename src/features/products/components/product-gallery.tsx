@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
+import { optimizedImageUrl } from "@/features/products/lib/product-image";
 import { cn } from "@/lib/utils";
 
 type ProductGalleryProps = {
@@ -26,10 +27,10 @@ export function ProductGallery({ images, name }: ProductGalleryProps) {
       >
         <Image
           key={images[active]}
-          src={images[active]!}
+          src={optimizedImageUrl(images[active]!, "gallery")}
           alt={count > 1 ? `${name} — image ${active + 1} of ${count}` : name}
           fill
-          priority
+          priority={active === 0}
           sizes="(max-width: 1024px) 100vw, 50vw"
           className="object-cover"
         />
@@ -77,7 +78,14 @@ export function ProductGallery({ images, name }: ProductGalleryProps) {
                     : "opacity-70 ring-1 ring-border hover:opacity-100",
                 )}
               >
-                <Image src={src} alt="" fill sizes="80px" className="object-cover" />
+                <Image
+                  src={optimizedImageUrl(src, "thumb")}
+                  alt=""
+                  fill
+                  loading="lazy"
+                  sizes="80px"
+                  className="object-cover"
+                />
               </button>
             </li>
           ))}

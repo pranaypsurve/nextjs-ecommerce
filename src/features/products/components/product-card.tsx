@@ -5,6 +5,7 @@ import { Badge } from "@/components/ui/badge";
 import { QuickAddButton } from "@/features/products/components/quick-add-button";
 import { discountPercent } from "@/features/products/lib/catalog-query";
 import {
+  optimizedImageUrl,
   PRODUCT_IMAGE_PLACEHOLDER,
   primaryProductImage,
 } from "@/features/products/lib/product-image";
@@ -19,11 +20,12 @@ type ProductCardProps = {
 };
 
 export function ProductCard({ product, className, priority }: ProductCardProps) {
-  const image = primaryProductImage(product.images);
-  const hoverImage =
+  const image = optimizedImageUrl(primaryProductImage(product.images), "card");
+  const hoverRaw =
     product.images[1] && product.images[1] !== PRODUCT_IMAGE_PLACEHOLDER
       ? product.images[1]
       : null;
+  const hoverImage = hoverRaw ? optimizedImageUrl(hoverRaw, "card") : null;
 
   const discount = discountPercent(product);
   const soldOut = !product.inStock;
@@ -69,8 +71,9 @@ export function ProductCard({ product, className, priority }: ProductCardProps) 
             src={hoverImage}
             alt=""
             fill
+            loading="lazy"
             sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
-            className="object-cover opacity-0 transition duration-500 group-hover:opacity-100"
+            className="hidden object-cover transition duration-500 lg:block lg:opacity-0 lg:group-hover:opacity-100"
           />
         ) : null}
 

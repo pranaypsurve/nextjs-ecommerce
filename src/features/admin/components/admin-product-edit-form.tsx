@@ -93,7 +93,7 @@ export function AdminProductEditForm({
                 id="imageUrl"
                 name="imageUrl"
                 defaultValue={product.imageUrl}
-                placeholder="https://… or leave empty for placeholder"
+                placeholder="/products/your-image.jpg or leave empty"
               />
             </Field>
             <div className="aspect-square w-full max-w-[12rem] overflow-hidden rounded-lg border bg-muted">
