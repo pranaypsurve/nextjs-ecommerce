@@ -93,3 +93,48 @@ export async function listAdminOrders(
     itemCount: row.itemCount,
   }));
 }
+
+const adminOrderInclude = {
+  user: { select: { firstName: true, lastName: true, email: true } },
+  items: { orderBy: { createdAt: "asc" as const } },
+  shippingAddress: true,
+} satisfies Prisma.OrderInclude;
+
+export type AdminOrderDetail = NonNullable<Awaited<ReturnType<typeof getAdminOrderById>>>;
+
+export async function getAdminOrderById(orderId: string) {
+  const row = await prisma.order.findUnique({
+    where: { id: orderId },
+    include: adminOrderInclude,
+  });
+
+  if (!row) {
+    return null;
+  }
+
+  return {
+    id: row.id,
+    orderNumber: row.orderNumber,
+    customerName: row.user
+      ? formatUserFullName(row.user)
+      : row.email.split("@")[0],
+    email: row.email,
+    totalCents: row.totalCents,
+    currencyCode: row.currencyCode,
+    status: mapStatus(row.status),
+    statusRaw: row.status,
+    placedAt: formatStoreDateTime(row.placedAt),
+    itemCount: row.itemCount,
+    items: row.items.map((item) => ({
+      id: item.id,
+      productName: item.productName,
+      sku: item.sku,
+      quantity: item.quantity,
+      unitPriceCents: item.unitPriceCents,
+      lineTotalCents: item.unitPriceCents * item.quantity,
+      variantLabel: item.variantLabel,
+      productId: item.productId,
+    })),
+    shippingAddress: row.shippingAddress,
+  };
+}

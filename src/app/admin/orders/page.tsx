@@ -2,7 +2,6 @@ import Link from "next/link";
 import { Search } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
-import { updateOrderStatusAction } from "@/features/admin/actions/catalog";
 import { AdminAsyncBoundary } from "@/features/admin/components/admin-async-boundary";
 import { AdminDataTable } from "@/features/admin/components/admin-data-table";
 import { AdminHelpCallout } from "@/features/admin/components/admin-help-callout";
@@ -17,7 +16,6 @@ import {
   parseOrderStatusFilter,
   type OrderStatusFilter,
 } from "@/features/admin/repositories/orders";
-import { getCsrfToken } from "@/lib/csrf";
 import { formatAdminMoney } from "@/lib/money/admin-display";
 import { cn } from "@/lib/utils";
 
@@ -58,10 +56,9 @@ async function AdminOrdersPageContent({ searchParams }: AdminOrdersPageProps) {
   const status = parseOrderStatusFilter(raw.status);
   const q = (raw.q ?? "").trim().slice(0, 80);
 
-  const [orders, counts, csrf] = await Promise.all([
+  const [orders, counts] = await Promise.all([
     listAdminOrders({ status, search: q }),
     countAdminOrdersByStatus(),
-    getCsrfToken(),
   ]);
 
   return (
@@ -144,21 +141,25 @@ async function AdminOrdersPageContent({ searchParams }: AdminOrdersPageProps) {
 
       <AdminTableHost>
         <AdminDataTable
-          headers={["Order", "Customer", "Total", "Items", "Status", "Update"]}
+          headers={["Order", "Customer", "Total", "Items", "Status", "Actions"]}
           emptyMessage={
             q || status !== "ALL"
               ? "No orders match these filters."
               : "No orders yet."
           }
           columnHints={{
-            Update:
-              "Choose the next status and save. CSRF protection is applied automatically.",
+            Actions: "Open the order to see line items, shipping address and payment total.",
           }}
         >
           {orders.map((order) => (
             <tr key={order.id} className="transition-colors hover:bg-muted/40">
               <td className="px-4 py-3">
-                <p className="font-medium">{order.orderNumber}</p>
+                <Link
+                  href={`/admin/orders/${order.id}`}
+                  className="font-medium text-foreground underline-offset-4 hover:text-accent hover:underline"
+                >
+                  {order.orderNumber}
+                </Link>
                 <p className="text-xs text-muted-foreground">{order.placedAt}</p>
               </td>
               <td className="px-4 py-3">
@@ -173,30 +174,9 @@ async function AdminOrdersPageContent({ searchParams }: AdminOrdersPageProps) {
                 <OrderStatusBadge status={order.status} />
               </td>
               <td className="px-4 py-3">
-                <form
-                  action={updateOrderStatusAction}
-                  className="flex min-w-[10rem] flex-wrap gap-2"
-                >
-                  <input type="hidden" name="csrf" value={csrf} />
-                  <input type="hidden" name="orderId" value={order.id} />
-                  <select
-                    name="status"
-                    defaultValue={order.status.toUpperCase()}
-                    aria-label={`Update status for order ${order.orderNumber}`}
-                    className="h-8 rounded-md border border-input bg-background px-2 text-xs"
-                  >
-                    <option value="PENDING">PENDING</option>
-                    <option value="PAID">PAID</option>
-                    <option value="FULFILLED">FULFILLED</option>
-                    <option value="CANCELLED">CANCELLED</option>
-                  </select>
-                  <button
-                    type="submit"
-                    className="h-8 rounded-md bg-primary px-2 text-xs text-primary-foreground"
-                  >
-                    Save
-                  </button>
-                </form>
+                <Button asChild size="sm" variant="outline">
+                  <Link href={`/admin/orders/${order.id}`}>View order</Link>
+                </Button>
               </td>
             </tr>
           ))}

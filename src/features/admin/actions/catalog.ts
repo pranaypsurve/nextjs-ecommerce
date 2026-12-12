@@ -347,4 +347,5 @@ export async function updateOrderStatusAction(formData: FormData): Promise<void>
     data: { status: status as "PENDING" | "PAID" | "FULFILLED" | "CANCELLED" },
   });
   revalidatePath("/admin/orders");
+  revalidatePath(`/admin/orders/${orderId}`);
 }
