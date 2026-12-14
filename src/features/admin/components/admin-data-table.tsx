@@ -24,6 +24,8 @@ type AdminDataTableProps = {
   pageSize?: number;
   /** Stretch within {@link AdminTableHost} / flex parents. */
   fillAvailable?: boolean;
+  /** When false, table grows with content (e.g. embedded edit forms). */
+  constrainViewport?: boolean;
   emptyMessage?: string;
 };
 
@@ -35,6 +37,7 @@ export function AdminDataTable({
   paginate = true,
   pageSize = ADMIN_TABLE_PAGE_SIZE,
   fillAvailable = true,
+  constrainViewport = true,
   emptyMessage = "No records to show.",
 }: AdminDataTableProps) {
   const allRows = useMemo(() => Children.toArray(children), [children]);
@@ -69,10 +72,15 @@ export function AdminDataTable({
     >
       <div
         className={cn(
-          "admin-scrollbar min-h-0 overflow-auto overscroll-contain",
-          paginate
-            ? "h-[var(--admin-table-viewport-h)] max-h-[var(--admin-table-viewport-h)]"
-            : "max-h-[var(--admin-table-viewport-h)]",
+          "admin-scrollbar min-h-0 overscroll-contain",
+          constrainViewport
+            ? cn(
+                "overflow-auto",
+                paginate
+                  ? "h-[var(--admin-table-viewport-h)] max-h-[var(--admin-table-viewport-h)]"
+                  : "max-h-[var(--admin-table-viewport-h)]",
+              )
+            : "overflow-x-auto overflow-y-visible",
         )}
       >
         <table className="w-full min-w-[32rem] border-collapse text-left text-xs sm:min-w-[40rem] sm:text-sm [&_td]:px-3 [&_td]:py-2.5 sm:[&_td]:px-4 sm:[&_td]:py-3 [&_th]:whitespace-nowrap">

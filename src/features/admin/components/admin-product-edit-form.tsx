@@ -1,6 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
+import { useCallback, useState } from "react";
 import Link from "next/link";
 import { Layers, Package } from "lucide-react";
 
@@ -18,7 +19,8 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Separator } from "@/components/ui/separator";
 import { updateProductAction } from "@/features/admin/actions/catalog";
-import { AdminDataTable } from "@/features/admin/components/admin-data-table";
+import { AdminProductNewVariants } from "@/features/admin/components/admin-product-new-variants";
+import { AdminProductVariantPricing } from "@/features/admin/components/admin-product-variant-pricing";
 import {
   PRODUCT_BADGE_OPTIONS,
   PUBLISH_STATUS_OPTIONS,
@@ -42,7 +44,14 @@ export function AdminProductEditForm({
   categories,
 }: AdminProductEditFormProps) {
   const csrf = useCsrfToken();
-  const multiVariant = product.variants.length > 1;
+  const [newVariantKeys, setNewVariantKeys] = useState<string[]>([]);
+  const addNewVariant = useCallback(() => {
+    setNewVariantKeys((keys) => [...keys, crypto.randomUUID()]);
+  }, []);
+  const removeNewVariant = useCallback((key: string) => {
+    setNewVariantKeys((keys) => keys.filter((k) => k !== key));
+  }, []);
+  const multiVariant = product.variants.length > 1 || newVariantKeys.length > 0;
   const previewSrc = primaryProductImage(
     product.imageUrl ? [product.imageUrl] : [],
   );
@@ -51,7 +60,7 @@ export function AdminProductEditForm({
     <form
       id="admin-product-edit-form"
       action={updateProductAction}
-      className="flex min-h-0 w-full min-w-0 flex-1 flex-col gap-6 pb-4"
+      className="flex w-full min-w-0 flex-col gap-6 pb-24 sm:pb-28"
     >
       <input type="hidden" name="csrf" value={csrf} />
       <input type="hidden" name="id" value={product.id} />
@@ -60,8 +69,9 @@ export function AdminProductEditForm({
         name="variantIds"
         value={product.variants.map((v) => v.id).join(",")}
       />
+      <input type="hidden" name="newVariantKeys" value={newVariantKeys.join(",")} />
 
-      <div className="grid min-h-0 w-full flex-1 gap-6 lg:grid-cols-[minmax(16rem,22rem)_minmax(0,1fr)] lg:gap-6 xl:gap-8">
+      <div className="grid w-full min-w-0 gap-6 xl:grid-cols-[minmax(16rem,22rem)_minmax(0,1fr)] xl:gap-8">
         <Card className="h-fit w-full min-w-0 shadow-sm">
           <CardHeader>
             <CardTitle className="flex items-center gap-2 text-lg">
@@ -201,8 +211,8 @@ export function AdminProductEditForm({
           </CardContent>
         </Card>
 
-        <Card className="flex min-h-0 w-full min-w-0 flex-col shadow-sm">
-          <CardHeader className="shrink-0">
+        <Card className="w-full min-w-0 shadow-sm">
+          <CardHeader>
             <CardTitle className="flex items-center gap-2 text-lg">
               <Layers className="size-5" aria-hidden />
               Variants & pricing
@@ -214,7 +224,7 @@ export function AdminProductEditForm({
               present).
             </CardDescription>
           </CardHeader>
-          <CardContent className="flex min-h-0 flex-1 flex-col gap-4">
+          <CardContent className="flex min-w-0 flex-col gap-4">
             {product.optionGroups.length > 0 ? (
               <div className="flex flex-wrap gap-2 sm:gap-3">
                 {product.optionGroups.map((group) => (
@@ -241,94 +251,37 @@ export function AdminProductEditForm({
               </p>
             )}
 
-            <AdminDataTable
-              fillAvailable={false}
-              className="rounded-xl"
-              headers={["Variant", "SKU", "INR (₹)", "USD ($)", "Stock"]}
-              emptyMessage="No variants on this product."
-            >
-              {product.variants.map((variant) => (
-                <tr
-                  key={variant.id}
-                  className="align-top transition-colors hover:bg-muted/40"
-                >
-                  <td className="px-3 py-3 sm:px-4">
-                    <Input
-                      name={`v_${variant.id}_title`}
-                      defaultValue={variant.title}
-                      className="mb-1 h-8 text-xs font-medium"
-                      aria-label="Variant title"
-                    />
-                    <p className="text-xs text-muted-foreground">
-                      {variant.optionLabel}
-                    </p>
-                  </td>
-                  <td className="px-3 py-3 sm:px-4">
-                    <Input
-                      name={`v_${variant.id}_sku`}
-                      defaultValue={variant.sku}
-                      className="h-8 font-mono text-xs"
-                      aria-label="SKU"
-                    />
-                  </td>
-                  <td className="px-3 py-3 sm:px-4">
-                    <Input
-                      name={`v_${variant.id}_price_inr`}
-                      type="number"
-                      min={0}
-                      step={0.01}
-                      defaultValue={inrMinorToMajorInput(variant.priceInrMinor)}
-                      className="h-8 w-full min-w-[5rem] text-xs tabular-nums"
-                      aria-label="INR price in rupees"
-                    />
-                  </td>
-                  <td className="px-3 py-3 sm:px-4">
-                    <Input
-                      name={`v_${variant.id}_price_usd`}
-                      type="number"
-                      min={0}
-                      step={0.01}
-                      defaultValue={usdMinorToMajorInput(variant.priceUsdMinor)}
-                      placeholder="—"
-                      className="h-8 w-full min-w-[4rem] text-xs tabular-nums"
-                      aria-label="USD price in dollars"
-                    />
-                  </td>
-                  <td className="px-3 py-3 sm:px-4">
-                    <Input
-                      name={`v_${variant.id}_stock`}
-                      type="number"
-                      min={0}
-                      step={1}
-                      defaultValue={variant.stock}
-                      className="h-8 w-full min-w-[3.5rem] text-xs tabular-nums"
-                      aria-label="Stock quantity"
-                    />
-                  </td>
-                </tr>
-              ))}
-            </AdminDataTable>
-
-            {product.variants.length === 0 ? (
-              <p className="text-sm text-destructive">
-                This product has no variants. Re-save from create flow or add via
-                API.
+            {product.variants.length > 0 ? (
+              <div className="min-w-0 rounded-xl border border-border bg-muted/20 p-2 sm:p-3">
+                <AdminProductVariantPricing variants={product.variants} />
+              </div>
+            ) : (
+              <p className="rounded-lg border border-dashed px-4 py-6 text-center text-sm text-muted-foreground">
+                No variants yet — add one below, then save.
               </p>
-            ) : null}
+            )}
+
+            <AdminProductNewVariants
+              productSlug={product.slug}
+              optionDimensions={product.optionDimensions}
+              draftKeys={newVariantKeys}
+              onAdd={addNewVariant}
+              onRemove={removeNewVariant}
+            />
 
             <p className="text-xs text-muted-foreground">
-              To add new option combinations, use{" "}
+              To add <strong>new option values</strong> (e.g. a new size), use{" "}
               <Link href="/admin/products/create" className="underline">
                 Create product
               </Link>{" "}
-              or POST <code className="text-[11px]">/api/admin/products</code>.
-              Existing order lines keep their variant IDs when you edit SKUs.
+              flow or extend options via API. Existing order lines keep their
+              variant IDs when you edit SKUs.
             </p>
           </CardContent>
         </Card>
       </div>
 
-      <div className="sticky bottom-0 z-10 -mb-4 mt-2 flex flex-wrap items-center justify-end gap-2 border-t border-border bg-background/90 py-4 backdrop-blur-md supports-[backdrop-filter]:bg-background/75 sm:-mb-6">
+      <div className="sticky bottom-0 z-10 mt-2 flex flex-wrap items-center justify-end gap-2 border-t border-border bg-background/95 py-3 backdrop-blur-md supports-[backdrop-filter]:bg-background/85 sm:py-4">
         <Button type="button" variant="outline" asChild>
           <Link href="/admin/products">Cancel</Link>
         </Button>

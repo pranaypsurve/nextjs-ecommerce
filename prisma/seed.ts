@@ -1,5 +1,4 @@
 import {
-  OrderStatus,
   ProductBadge,
   PublishStatus,
   PrismaClient,
@@ -17,11 +16,8 @@ import {
 } from "../src/lib/money/variant-prices";
 import {
   MOCK_COLLECTIONS,
-  MOCK_CUSTOMERS,
   MOCK_OPTIONS,
-  MOCK_ORDERS,
 } from "../src/features/admin/data/mock-admin";
-import { splitFullName } from "../src/lib/auth/user-display";
 
 const prisma = new PrismaClient();
 
@@ -78,47 +74,24 @@ async function purgeLegacyCatalog() {
 }
 
 async function seedUsers() {
-  const adminPassword = await bcrypt.hash("Admin123!", 12);
-  const adminName = splitFullName("Prasiddhi Admin");
+  const adminPassword = await bcrypt.hash("admin123", 12);
   await prisma.user.upsert({
-    where: { email: "admin@prasiddhi.local" },
+    where: { email: "admin@admin.com" },
     update: {
-      firstName: adminName.firstName,
-      lastName: adminName.lastName,
+      firstName: "Admin",
+      lastName: "User",
       role: Role.ADMIN,
       passwordHash: adminPassword,
       deletedAt: null,
     },
     create: {
-      email: "admin@prasiddhi.local",
-      firstName: adminName.firstName,
-      lastName: adminName.lastName,
+      email: "admin@admin.com",
+      firstName: "Admin",
+      lastName: "User",
       role: Role.ADMIN,
       passwordHash: adminPassword,
     },
   });
-
-  for (const customer of MOCK_CUSTOMERS) {
-    const passwordHash = await bcrypt.hash("Customer123!", 12);
-    const { firstName, lastName } = splitFullName(customer.name);
-    await prisma.user.upsert({
-      where: { email: customer.email },
-      update: {
-        firstName,
-        lastName,
-        role: Role.CUSTOMER,
-        passwordHash,
-        deletedAt: null,
-      },
-      create: {
-        email: customer.email,
-        firstName,
-        lastName,
-        role: Role.CUSTOMER,
-        passwordHash,
-      },
-    });
-  }
 }
 
 async function seedCatalog() {
@@ -247,36 +220,6 @@ async function seedCollectionsAndOptions() {
   }
 }
 
-async function seedOrders() {
-  for (const order of MOCK_ORDERS) {
-    const user = await prisma.user.findFirst({
-      where: { email: order.email },
-      select: { id: true },
-    });
-
-    await prisma.order.upsert({
-      where: { orderNumber: order.orderNumber },
-      update: {
-        status: order.status.toUpperCase() as OrderStatus,
-        totalCents: order.totalCents,
-        email: order.email,
-        itemCount: order.itemCount,
-        placedAt: new Date(order.placedAt),
-        userId: user?.id ?? null,
-      },
-      create: {
-        orderNumber: order.orderNumber,
-        status: order.status.toUpperCase() as OrderStatus,
-        totalCents: order.totalCents,
-        email: order.email,
-        itemCount: order.itemCount,
-        placedAt: new Date(order.placedAt),
-        userId: user?.id ?? null,
-      },
-    });
-  }
-}
-
 const DEFAULT_RETURN_REASONS = [
   {
     value: "damaged",
@@ -384,7 +327,6 @@ async function main() {
   await seedRegions();
   await seedCatalog();
   await seedCollectionsAndOptions();
-  await seedOrders();
   await seedReasons();
 }
 

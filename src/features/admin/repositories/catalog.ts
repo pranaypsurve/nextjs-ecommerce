@@ -75,6 +75,12 @@ export type AdminProductVariantEdit = {
   compareAtInrMinor: number | null;
 };
 
+export type AdminOptionDimension = {
+  optionId: string;
+  label: string;
+  values: { id: string; value: string }[];
+};
+
 export type AdminProductForEdit = {
   id: string;
   name: string;
@@ -87,6 +93,7 @@ export type AdminProductForEdit = {
   categoryId: string | null;
   imageUrl: string;
   optionGroups: { title: string; values: string[] }[];
+  optionDimensions: AdminOptionDimension[];
   variants: AdminProductVariantEdit[];
 };
 
@@ -127,16 +134,23 @@ export async function getAdminProductForEdit(
 
   const sorted = await sortCatalogProductRelations(row);
 
-  const optionGroups =
+  const optionDimensions: AdminOptionDimension[] =
     sorted.ownedOptions.length > 0
       ? sorted.ownedOptions.map((o) => ({
-          title: o.label,
-          values: o.values.map((v) => v.value),
+          optionId: o.id,
+          label: o.label,
+          values: o.values.map((v) => ({ id: v.id, value: v.value })),
         }))
       : sorted.optionAssignments!.map((a) => ({
-          title: a.option.label,
-          values: a.option.values.map((v) => v.value),
+          optionId: a.option.id,
+          label: a.option.label,
+          values: a.option.values.map((v) => ({ id: v.id, value: v.value })),
         }));
+
+  const optionGroups = optionDimensions.map((d) => ({
+    title: d.label,
+    values: d.values.map((v) => v.value),
+  }));
 
   const variants: AdminProductVariantEdit[] = sorted.variants.map((variant) => {
     const inr = variant.prices.find((p) => p.currencyCode === "INR");
@@ -181,6 +195,7 @@ export async function getAdminProductForEdit(
     categoryId: row.categoryId,
     imageUrl: row.images[0]?.url ?? "",
     optionGroups,
+    optionDimensions,
     variants,
   };
 }

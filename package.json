@@ -10,6 +10,7 @@
     "db:generate": "prisma generate",
     "db:migrate": "prisma migrate dev",
     "db:seed": "prisma db seed",
+    "db:reset-customers": "tsx scripts/reset-customers-orders.ts",
     "db:studio": "prisma studio",
     "test:commerce": "node scripts/test-commerce-pricing.mjs",
     "test:options": "tsx scripts/test-product-options.ts",
